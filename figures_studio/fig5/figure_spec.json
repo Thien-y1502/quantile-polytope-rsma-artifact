@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig5",
+  "title": "Instrumented solver call burden and light-load queue-outage profile",
+  "palette": "Okabe-Ito",
+  "source_sha256": "abb29a19dcb19893f13e74dcc94b892f51db644bc4f881e14c4bc0b2c3dd8798",
+  "upstream_sources": {
+    "upgrade_episodes.csv": "540212a0746324a1f90056c220d3015f0ae794085648fa983ddcd738e5a727b3"
+  }
+}

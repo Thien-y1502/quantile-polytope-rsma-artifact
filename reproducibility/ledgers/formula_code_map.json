@@ -1,0 +1,71 @@
+{
+  "project_id": "C009",
+  "objects": [
+    {
+      "id": "F1",
+      "origin": "INHERITED",
+      "scientific_role": "FNM lower quantile",
+      "algorithm_step": "uncertainty reduction",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "Theta, outage target",
+      "outputs": "kappa lower bound",
+      "unit_or_range": "positive gain",
+      "approximation_or_stabilization": "interval/adaptive quadrature",
+      "tests": "independent integral/Monte Carlo tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": [],
+      "source": "Declared lineage in LINEAGE.md"
+    },
+    {
+      "id": "F2",
+      "origin": "ADAPTED",
+      "scientific_role": "RSMA affine safe polytope",
+      "algorithm_step": "per-slot feasibility",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "quantiles, QoS, SIC",
+      "outputs": "linear inequalities",
+      "unit_or_range": "power simplex",
+      "approximation_or_stabilization": "LP tolerance margin",
+      "tests": "primal residual and exhaustive small-Q tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": [],
+      "source": "Declared lineage in LINEAGE.md"
+    },
+    {
+      "id": "F3",
+      "origin": "PROPOSED",
+      "scientific_role": "DPP queue objective",
+      "algorithm_step": "dynamic slicing",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "queues, arrivals, safe services",
+      "outputs": "verified action",
+      "unit_or_range": "packets/rates",
+      "approximation_or_stabilization": "bounded drift constant",
+      "tests": "queue invariants and overload tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": []
+    },
+    {
+      "id": "F4",
+      "origin": "PROPOSED",
+      "scientific_role": "proposal verifier/fallback",
+      "algorithm_step": "action execution",
+      "code_location": "NOT_IMPLEMENTED — coding awaits PI authorization",
+      "inputs": "learned proposal, polytope",
+      "outputs": "accepted/fallback action",
+      "unit_or_range": "boolean/action",
+      "approximation_or_stabilization": "conservative margins",
+      "tests": "fault injection and boundary tests",
+      "experiment_refs": [
+        "experiment_contract.json"
+      ],
+      "known_deviations": []
+    }
+  ]
+}

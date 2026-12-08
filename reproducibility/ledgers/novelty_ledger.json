@@ -1,0 +1,67 @@
+{
+  "project_id": "C009",
+  "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+  "candidate_contribution": "Calibration-aware queue-stable FNM-RSMA RAN slicing with exact action verification under channel and traffic shift",
+  "technical_obstruction": "Existing RSMA slicing DRL lacks hard FNM outage certificates; generic distribution-shift learning lacks the exact RSMA/FNM feasible polytope; static C006 allocation lacks queue dynamics and traffic guarantees.",
+  "new_technical_object": "A rolling calibrated FNM/SIC uncertainty set Theta_t, exact lower-quantile safe-action polytope, physical/virtual slice queues and drift-plus-penalty controller with verified learned warm starts.",
+  "mechanism": "Convert Theta_t into worst-case FNM quantiles; solve/verify an affine per-slot RSMA action; use DPP for mean-rate stability; reject learned proposals that fail primal/quantile checks and fall back to the exact bisection-LP action.",
+  "algorithmic_consequence": "Learning may reduce end-to-end latency only if verification plus fallback is included; safety and queue claims derive from the verifier and DPP assumptions, not the neural policy.",
+  "gap_types": [
+    "method",
+    "theory",
+    "evaluation"
+  ],
+  "closest_work_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R18"
+  ],
+  "collision_searches": [
+    {
+      "type": "exact",
+      "queries": [
+        "A rolling calibrated FNM/SIC uncertainty set Theta_t, exact lower-quantile safe-action polytope, physical/virtual slice queues and drift-plus-penalty controller with verified learned warm starts.",
+        "Convert Theta_t into worst-case FNM quantiles; solve/verify an affine per-slot RSMA action; use DPP for mean-rate stability; reject learned proposals that fail primal/quantile checks and fall back to the exact bisection-LP action."
+      ],
+      "result": "No exact material-equivalent chain found in the inspected closest works; live-index refresh required."
+    },
+    {
+      "type": "mathematical_equivalence",
+      "queries": [
+        "reparameterized equivalent object",
+        "same feasible set/update rule/guarantee"
+      ],
+      "result": "Components are individually occupied; surviving claim is only their precise coupling and theorem consequence."
+    },
+    {
+      "type": "representation",
+      "queries": [
+        "alternative state/closure/fading representation"
+      ],
+      "result": "Representation-only novelty rejected."
+    },
+    {
+      "type": "cross_domain",
+      "queries": [
+        "safe learning",
+        "set-valued inverse",
+        "robust control"
+      ],
+      "result": "Cross-domain precedents narrow the contribution and define required baselines."
+    }
+  ],
+  "reviewer2_attack": "This may be a composition of known estimation/inversion/optimization modules; novelty survives only if the exact technical object yields a theorem and decisive matched experiment unavailable from the components alone.",
+  "surviving_differentiator": "Within the documented search boundary, no inspected work couples exact FNM outage quantiles, RSMA safe polytopes, rolling shift calibration, slice queues and a verifier-backed DPP guarantee.",
+  "documented_search_boundary": "20 ledgered scoped works plus forward/backward and equivalence searches, refreshed 2026-11-05; some subscription equation-level access remains unresolved.",
+  "unresolved_collision_risks": [
+    "Rolling conformal coverage is not distribution-free under arbitrary temporal dependence.",
+    "The robust polytope may become empty under severe shift or tight QoS.",
+    "A learned proposal may not improve end-to-end latency after verification/fallback."
+  ],
+  "decision": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY"
+}

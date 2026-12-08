@@ -1,0 +1,5 @@
+method,mean_calls,mean_queue,p99_queue,mean_outage,mean_viol,mean_fallback
+exact_robust_dpp,21.0,0.0003091870853872,0.0036306290863612374,0.08072916666666666,0.0,0.0
+ppo_raw,1.0,0.0,,0.0,1.0,0.0
+ppo_verified,22.0,0.0003091870853872,,0.08072916666666666,0.0,1.0
+verified_learned,1.0,0.0,0.0,0.0,0.0,0.0

@@ -1,0 +1,71 @@
+{
+  "experiment_id": "C009-CONFIRMATORY-v1",
+  "status": "EXECUTED_CONFIRMATORY_SINGLE_LOCKED_RUN",
+  "gate_decision": "CONFIRMATORY_PASS",
+  "checks": {
+    "certificate_violation": true,
+    "overall_outage": true,
+    "shift_outage": true,
+    "fallback": true,
+    "latency": true,
+    "learned_not_worse_exact_outage": true,
+    "independent_lp": true,
+    "nonrobust_shift_failure_observed": true
+  },
+  "metrics": {
+    "learned_outage": 0.0,
+    "learned_outage_wilson95": [
+      0.0,
+      0.0458181295355271
+    ],
+    "exact_outage": 0.012838541666666665,
+    "nonrobust_outage": 0.19841145833333332,
+    "learned_shift_outage": 0.0,
+    "nonrobust_shift_outage": 0.23190972222222225,
+    "learned_certificate_violation": 0.0,
+    "learned_fallback_rate": 0.0,
+    "latency_ratio_learned_over_exact": 0.047619047619047616,
+    "mean_lp_calls_learned": 1.0,
+    "mean_lp_calls_exact": 21.0,
+    "mean_queue_learned": 0.0,
+    "p99_queue_learned": 0.0,
+    "max_independent_objective_gap": 0.0,
+    "max_independent_action_gap": 2.7755575615628914e-17
+  },
+  "counts": {
+    "episodes": 80,
+    "slots": 57600,
+    "regime_counts": {
+      "nominal": 20,
+      "shift": 20,
+      "traffic_burst": 20,
+      "combined": 20
+    }
+  },
+  "calibration": {
+    "lower_gain": [
+      0.9929453354465719,
+      0.9034878755966143
+    ],
+    "quantile": 0.1,
+    "margin": 0.08,
+    "point_gain": [
+      1.142271364469303,
+      1.0524612726424922
+    ]
+  },
+  "config_sha256": "0abc8932cfe3ed9061c40c3b8b5482fcd8273ce62d4b5a03e4ab1109b3e29c92",
+  "lock_sha256": "783219a19ce405ef7924c98768610d5224ad829a0dbe9f7f309cdeb9cfb13ef6",
+  "run_sha256": "8f60531092f93b69d6e900f860e1a33a3895a1d675778b957e1dbaacd0c2470f",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.1.3",
+    "pandas": "3.1.0",
+    "scipy": "1.18.1"
+  },
+  "limitations": [
+    "synthetic channel/traffic model; no physical 3GPP/DeepMIMO claim",
+    "FNM calibration validity is conditional on declared shift assumptions",
+    "learned proposer is a lightweight deterministic warm start, not a trained DRL policy"
+  ]
+}

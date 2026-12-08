@@ -1,0 +1,97 @@
+{
+  "experiment_id": "C009-UPGRADE-CONFIRMATORY-v2",
+  "status": "EXECUTED_UPGRADE_CONFIRMATORY_SINGLE_LOCKED_RUN",
+  "gate_decision": "CONFIRMATORY_PASS",
+  "checks": {
+    "sionna_backend": true,
+    "ppo_training": true,
+    "verified_certificate": true,
+    "verified_outage": true,
+    "ppo_verified_certificate": true,
+    "ppo_verified_outage": true,
+    "latency": true,
+    "ppo_verified_safety_dominates_raw": true
+  },
+  "metrics": {
+    "verified_outage": 0.0,
+    "verified_shift_outage": 0.0,
+    "verified_certificate": 0.0,
+    "verified_fallback": 0.0,
+    "exact_outage": 0.08072916666666667,
+    "ppo_raw_outage": 0.0,
+    "ppo_verified_outage": 0.08072916666666667,
+    "ppo_raw_certificate": 1.0,
+    "ppo_verified_certificate": 0.0,
+    "latency_ratio_verified_over_exact": 0.047619047619047616,
+    "mean_lp_calls_verified": 1.0,
+    "mean_lp_calls_exact": 21.0,
+    "ppo_verified_fallback": 1.0,
+    "verified_outage_wilson95": [
+      0.0,
+      0.1936076805344365
+    ],
+    "ppo_verified_outage_wilson95": [
+      0.27999563610326017,
+      0.7200043638967398
+    ]
+  },
+  "counts": {
+    "episodes": 64,
+    "slots": 7680,
+    "regime_counts": {
+      "nominal": 4,
+      "shift": 4,
+      "traffic_burst": 4,
+      "combined": 4
+    }
+  },
+  "calibration": {
+    "lower_gain": [
+      0.9065966984625748,
+      0.9065981787297868
+    ],
+    "quantile": 0.1,
+    "margin": 0.08
+  },
+  "config_sha256": "991667be3244c4b64935986559f37385351190c7f447a8f75e6e0a5d1e9c5e08",
+  "lock_sha256": "367798272951fa20230ef8d50207a33864b091de1633a4419f9994a76dab6a57",
+  "run_sha256": "6dec8100cba3a2a17f2a7c4fa9beb87017cbb61fa1d5413cb601f6750324ebad",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.2.6",
+    "pandas": "3.1.0"
+  },
+  "sionna": {
+    "version": "2.2.0",
+    "spec": "TR 38.901 v19.2 UMi",
+    "train_channel_seeds": [
+      211,
+      212,
+      213,
+      214
+    ],
+    "evaluation_channel_seeds": [
+      130540328,
+      1979358100,
+      1576964104,
+      740236594,
+      1410566885,
+      1845063987,
+      1914418163,
+      52403392,
+      1011381551,
+      1517791866,
+      276075939,
+      503089860,
+      759366337,
+      461717830,
+      610889967,
+      645830383
+    ]
+  },
+  "limitations": [
+    "Sionna UMi simulation is not a measured or DeepMIMO ray-tracing scenario",
+    "PPO baseline is trained locally with Stable-Baselines3, not a reproduced paper implementation",
+    "no universal distribution-free conformal claim"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T21:25:32.636936+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "ac77a20d27dbd181905c816db37b311800e55c580c7c52e9edbc29a9a3c6313d"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "a0c64da7ee4c62169e97f4a33fbe497bc01bf6d9ec28406d1d3480f39e461880"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "672c144176e8e182b5b25391625f1b21a568295c7b2bd5eb280d604a5294d149"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "6dfc64c5bf5815108e3fecd186e2a6162245ee4e4d1bbb90402fbec071c0f512"
+    }
+  ],
+  "notes": "Theoretical rate-threshold gap and polytope feasibility margin sensitivity."
+}

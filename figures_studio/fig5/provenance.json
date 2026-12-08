@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T21:25:40.385868+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "990785c1161a0afbb098b33c78dcf40f6674824c3d6c81aa6c4ded5bc0d6c1f9"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "4f46f3928e5a298e5192f2807126eb2e106bc2326d2a4d6547491732a87bb954"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "777652c8f0d3b1474fdaf6dad04d77e5c71a5170bf01476239c5ba5a752cd753"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "abb29a19dcb19893f13e74dcc94b892f51db644bc4f881e14c4bc0b2c3dd8798"
+    }
+  ],
+  "notes": "Instrumented solver call burden and light-load fluid-queue profile."
+}

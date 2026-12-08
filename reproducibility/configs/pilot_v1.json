@@ -1,0 +1,17 @@
+{
+  "experiment_id": "C009-PILOT-v1",
+  "calibration_seed": 20261112,
+  "calibration_n": 120,
+  "horizon": 160,
+  "episode_seeds": [101, 202, 303, 404, 505, 606],
+  "regimes": ["nominal", "shift"],
+  "quantile": 0.10,
+  "margin": 0.08,
+  "lp_grid_n": 21,
+  "rules": {
+    "certificate_violation_max": 0.01,
+    "outage_max": 0.20,
+    "fallback_rate_max": 0.80,
+    "latency_ratio_max": 0.80
+  }
+}

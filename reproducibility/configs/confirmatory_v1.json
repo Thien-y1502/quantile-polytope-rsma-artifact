@@ -1,0 +1,345 @@
+{
+  "experiment_id": "C009-CONFIRMATORY-v1",
+  "status": "FROZEN_CONFIRMATORY_READY_TO_EXECUTE",
+  "frozen_at_utc": "2026-11-06T09:00:00Z",
+  "seed_policy": "fresh explicit episode list; no seed, regime, margin or metric changes after opening",
+  "episodes": [
+    {
+      "seed": 1034724276,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1957967352,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1850193011,
+      "regime": "shift"
+    },
+    {
+      "seed": 30118562,
+      "regime": "shift"
+    },
+    {
+      "seed": 1562530500,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 356194818,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1073087614,
+      "regime": "shift"
+    },
+    {
+      "seed": 103988700,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1714029097,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 2089328893,
+      "regime": "shift"
+    },
+    {
+      "seed": 1931175706,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1791103377,
+      "regime": "nominal"
+    },
+    {
+      "seed": 897271104,
+      "regime": "combined"
+    },
+    {
+      "seed": 579290591,
+      "regime": "combined"
+    },
+    {
+      "seed": 1111839791,
+      "regime": "combined"
+    },
+    {
+      "seed": 2025395783,
+      "regime": "shift"
+    },
+    {
+      "seed": 1636462554,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1596511225,
+      "regime": "shift"
+    },
+    {
+      "seed": 713946206,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 66728591,
+      "regime": "shift"
+    },
+    {
+      "seed": 614665939,
+      "regime": "combined"
+    },
+    {
+      "seed": 944003944,
+      "regime": "combined"
+    },
+    {
+      "seed": 284554526,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1902792486,
+      "regime": "shift"
+    },
+    {
+      "seed": 1368891952,
+      "regime": "nominal"
+    },
+    {
+      "seed": 755453407,
+      "regime": "combined"
+    },
+    {
+      "seed": 643251700,
+      "regime": "shift"
+    },
+    {
+      "seed": 847040174,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 212014181,
+      "regime": "combined"
+    },
+    {
+      "seed": 1186406395,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1798748494,
+      "regime": "combined"
+    },
+    {
+      "seed": 280512905,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1288862980,
+      "regime": "nominal"
+    },
+    {
+      "seed": 651914517,
+      "regime": "shift"
+    },
+    {
+      "seed": 204083620,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1613421618,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1001589530,
+      "regime": "combined"
+    },
+    {
+      "seed": 107225829,
+      "regime": "combined"
+    },
+    {
+      "seed": 848695674,
+      "regime": "combined"
+    },
+    {
+      "seed": 56997224,
+      "regime": "combined"
+    },
+    {
+      "seed": 153781386,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 673788161,
+      "regime": "combined"
+    },
+    {
+      "seed": 932223863,
+      "regime": "shift"
+    },
+    {
+      "seed": 1165925734,
+      "regime": "combined"
+    },
+    {
+      "seed": 39184086,
+      "regime": "nominal"
+    },
+    {
+      "seed": 20663118,
+      "regime": "nominal"
+    },
+    {
+      "seed": 781851602,
+      "regime": "nominal"
+    },
+    {
+      "seed": 100669785,
+      "regime": "shift"
+    },
+    {
+      "seed": 1421044539,
+      "regime": "combined"
+    },
+    {
+      "seed": 1981649958,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1582914043,
+      "regime": "combined"
+    },
+    {
+      "seed": 1082943997,
+      "regime": "shift"
+    },
+    {
+      "seed": 1469343189,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 840673154,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1721006142,
+      "regime": "shift"
+    },
+    {
+      "seed": 1844235929,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 141073581,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1504191211,
+      "regime": "shift"
+    },
+    {
+      "seed": 1973734100,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1689990103,
+      "regime": "combined"
+    },
+    {
+      "seed": 288255593,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 561847481,
+      "regime": "shift"
+    },
+    {
+      "seed": 767437061,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1106736568,
+      "regime": "nominal"
+    },
+    {
+      "seed": 1820016264,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1882946664,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1401665030,
+      "regime": "shift"
+    },
+    {
+      "seed": 1474444999,
+      "regime": "shift"
+    },
+    {
+      "seed": 1047544677,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1727248512,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 1459284836,
+      "regime": "shift"
+    },
+    {
+      "seed": 1127243912,
+      "regime": "combined"
+    },
+    {
+      "seed": 235603350,
+      "regime": "nominal"
+    },
+    {
+      "seed": 607247961,
+      "regime": "traffic_burst"
+    },
+    {
+      "seed": 846233715,
+      "regime": "combined"
+    },
+    {
+      "seed": 983410647,
+      "regime": "nominal"
+    },
+    {
+      "seed": 111911704,
+      "regime": "nominal"
+    },
+    {
+      "seed": 590626705,
+      "regime": "combined"
+    },
+    {
+      "seed": 654596728,
+      "regime": "shift"
+    },
+    {
+      "seed": 383651388,
+      "regime": "nominal"
+    }
+  ],
+  "calibration_seed": 20261114,
+  "calibration_n": 240,
+  "horizon": 240,
+  "quantile": 0.1,
+  "margin": 0.08,
+  "lp_grid_n": 21,
+  "rules": {
+    "certificate_violation_max": 0.01,
+    "outage_max": 0.2,
+    "shift_outage_max": 0.2,
+    "fallback_rate_max": 0.2,
+    "latency_ratio_max": 0.8,
+    "learned_not_worse_exact_outage": true,
+    "nonrobust_shift_failure_expected": true
+  },
+  "statistics": "Episode-level Wilson 95% intervals for outage/certificate; paired episode differences for latency and queue; regimes are reported separately.",
+  "reuse_policy": "single confirmatory opening; redesign demotes this run and requires a new lock"
+}

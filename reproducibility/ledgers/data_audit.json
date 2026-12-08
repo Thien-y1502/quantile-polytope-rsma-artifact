@@ -1,0 +1,98 @@
+{
+  "project_id": "C009",
+  "datasets": [
+    {
+      "id": "D1",
+      "name": "3GPP TR 38.901/DeepMIMO channel environments",
+      "version": "scenario/version to be locked",
+      "source": "official simulator/public DeepMIMO",
+      "license": "license to be verified",
+      "population_or_system": "multi-environment channel blocks",
+      "observation_unit": "slot/channel sample",
+      "independent_statistical_unit": "environment-trace seed",
+      "target_definition": "channel/FNM shift and rates",
+      "preprocessing_fit_scope": "training split only; no global fit",
+      "split": {
+        "policy": "grouped temporal/environment holdout",
+        "entity_grouping": "environment-trace seed",
+        "temporal_ordering": "past train/validation before held-out test",
+        "split_hash": "PENDING_AFTER_DATA_ACQUISITION",
+        "test_locked": false
+      },
+      "counts": {
+        "total": 0,
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "leakage_audit": {
+        "train_test_overlap": "NOT_CHECKED",
+        "duplicate_near_duplicate": "NOT_CHECKED",
+        "entity_identity_overlap": "NOT_CHECKED",
+        "future_information": "NOT_CHECKED",
+        "target_derived_features": "NOT_CHECKED",
+        "global_preprocessing_fit": "NOT_CHECKED",
+        "selection_on_test": "NOT_CHECKED"
+      },
+      "missingness": "NOT_AUDITED",
+      "known_biases": [
+        "dataset not acquired; selection and measurement bias unresolved"
+      ],
+      "expected_shift": [
+        "temporal",
+        "environment/model regime"
+      ],
+      "exclusions": [
+        "TBD before split lock"
+      ],
+      "provenance_verified": false
+    },
+    {
+      "id": "D2",
+      "name": "Slice traffic traces and controlled burst generator",
+      "version": "version to be frozen",
+      "source": "public trace or declared generator",
+      "license": "license to be verified",
+      "population_or_system": "eMBB/URLLC/mMTC traffic regimes",
+      "observation_unit": "packet/slot",
+      "independent_statistical_unit": "traffic trace-environment seed",
+      "target_definition": "arrivals, queues, delays",
+      "preprocessing_fit_scope": "training split only; no global fit",
+      "split": {
+        "policy": "grouped temporal/environment holdout",
+        "entity_grouping": "traffic trace-environment seed",
+        "temporal_ordering": "past train/validation before held-out test",
+        "split_hash": "PENDING_AFTER_DATA_ACQUISITION",
+        "test_locked": false
+      },
+      "counts": {
+        "total": 0,
+        "train": 0,
+        "validation": 0,
+        "test": 0
+      },
+      "leakage_audit": {
+        "train_test_overlap": "NOT_CHECKED",
+        "duplicate_near_duplicate": "NOT_CHECKED",
+        "entity_identity_overlap": "NOT_CHECKED",
+        "future_information": "NOT_CHECKED",
+        "target_derived_features": "NOT_CHECKED",
+        "global_preprocessing_fit": "NOT_CHECKED",
+        "selection_on_test": "NOT_CHECKED"
+      },
+      "missingness": "NOT_AUDITED",
+      "known_biases": [
+        "dataset not acquired; selection and measurement bias unresolved"
+      ],
+      "expected_shift": [
+        "temporal",
+        "environment/model regime"
+      ],
+      "exclusions": [
+        "TBD before split lock"
+      ],
+      "provenance_verified": false
+    }
+  ],
+  "status": "NOT_ACQUIRED; intentional validator failure until PI authorizes data work"
+}

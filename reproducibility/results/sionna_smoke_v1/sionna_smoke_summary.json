@@ -1,0 +1,34 @@
+{
+  "status": "EXECUTED_SIONNA_TR38901_SMOKE",
+  "sionna_version": "2.2.0",
+  "spec_version": "3GPP TR 38.901 v19.2 via Sionna 2.2.0",
+  "channel_seed": 17,
+  "gain_shape": [
+    2,
+    32
+  ],
+  "mean_gain": [
+    0.9838653386991565,
+    1.0004498166345415
+  ],
+  "min_gain": [
+    0.9708915648112335,
+    0.9830100172184066
+  ],
+  "methods": [
+    {
+      "method": "exact_robust_dpp",
+      "outage": 0.0,
+      "certificate": 0.0,
+      "lp_calls": 7.0
+    },
+    {
+      "method": "verified_learned",
+      "outage": 0.0,
+      "certificate": 0.0,
+      "lp_calls": 1.0
+    }
+  ],
+  "source_code_sha256": "73a9ab43a45d3ed8a6a398b69d51eb0a4350200d6eb0a89b7945c49cf5d1724b",
+  "limitation": "Sionna UMi generated channel only; not a DeepMIMO scenario or measured channel."
+}

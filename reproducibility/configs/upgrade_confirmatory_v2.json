@@ -1,0 +1,115 @@
+{
+  "experiment_id": "C009-UPGRADE-CONFIRMATORY-v2",
+  "status": "FROZEN_CONFIRMATORY_READY_TO_EXECUTE",
+  "frozen_at_utc": "2026-11-06T11:00:00Z",
+  "parent_v1_status": "demoted_after_raw_vs_verified_outage_comparison_was_not_valid_under_certificate_violation",
+  "channel_backend": "Sionna 2.2.0; TR 38.901 spec_version 19.2; UMi; CPU",
+  "train_channel_seeds": [
+    211,
+    212,
+    213,
+    214
+  ],
+  "train_horizon": 120,
+  "ppo_seed": 20261118,
+  "ppo_timesteps": 12000,
+  "ppo_policy": "Stable-Baselines3 PPO MlpPolicy, CPU, deterministic evaluation",
+  "evaluation_episodes": [
+    {
+      "channel_seed": 130540328,
+      "episode_seed": 23228634,
+      "regime": "shift"
+    },
+    {
+      "channel_seed": 1979358100,
+      "episode_seed": 1093822989,
+      "regime": "traffic_burst"
+    },
+    {
+      "channel_seed": 1576964104,
+      "episode_seed": 856914997,
+      "regime": "combined"
+    },
+    {
+      "channel_seed": 740236594,
+      "episode_seed": 998657287,
+      "regime": "shift"
+    },
+    {
+      "channel_seed": 1410566885,
+      "episode_seed": 1426872914,
+      "regime": "combined"
+    },
+    {
+      "channel_seed": 1845063987,
+      "episode_seed": 312773242,
+      "regime": "nominal"
+    },
+    {
+      "channel_seed": 1914418163,
+      "episode_seed": 1600291825,
+      "regime": "shift"
+    },
+    {
+      "channel_seed": 52403392,
+      "episode_seed": 2086471857,
+      "regime": "nominal"
+    },
+    {
+      "channel_seed": 1011381551,
+      "episode_seed": 370353765,
+      "regime": "combined"
+    },
+    {
+      "channel_seed": 1517791866,
+      "episode_seed": 254170664,
+      "regime": "traffic_burst"
+    },
+    {
+      "channel_seed": 276075939,
+      "episode_seed": 647983113,
+      "regime": "combined"
+    },
+    {
+      "channel_seed": 503089860,
+      "episode_seed": 434435885,
+      "regime": "nominal"
+    },
+    {
+      "channel_seed": 759366337,
+      "episode_seed": 629866680,
+      "regime": "traffic_burst"
+    },
+    {
+      "channel_seed": 461717830,
+      "episode_seed": 737533627,
+      "regime": "nominal"
+    },
+    {
+      "channel_seed": 610889967,
+      "episode_seed": 1034220573,
+      "regime": "traffic_burst"
+    },
+    {
+      "channel_seed": 645830383,
+      "episode_seed": 464927190,
+      "regime": "shift"
+    }
+  ],
+  "horizon": 120,
+  "calibration_quantile": 0.1,
+  "calibration_margin": 0.08,
+  "lp_grid_n": 21,
+  "rules": {
+    "verified_certificate_violation_max": 0.01,
+    "verified_outage_max": 0.2,
+    "ppo_verified_certificate_violation_max": 0.01,
+    "ppo_verified_outage_max": 0.2,
+    "latency_ratio_max": 0.8,
+    "ppo_verified_safety_dominates_raw": true,
+    "sionna_backend_required": true,
+    "ppo_training_required": true
+  },
+  "statistics": "Episode-level summaries with Wilson intervals; verified-vs-raw comparison is safety-first because raw actions may violate the certificate; fresh Sionna channel seeds.",
+  "reuse_policy": "single upgrade confirmatory opening; no further post-result tuning on this line"
+}

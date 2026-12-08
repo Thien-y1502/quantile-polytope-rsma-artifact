@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "ppo_policy.zip",
+      "bytes": 144996,
+      "sha256": "9b86cdc77899d993311f75f0d3e4381d16b81c9e9ef7f5b7303e3009e9e7c4f0"
+    },
+    {
+      "path": "upgrade_episode_rows.csv",
+      "bytes": 5078,
+      "sha256": "9f07fb30bff88938666e4159af6e130da1fe9d2879494c5357af7a249c0ecea3"
+    },
+    {
+      "path": "upgrade_slot_rows.csv",
+      "bytes": 827566,
+      "sha256": "4cf56b06f3c04d466c37ea02340c3a2d57bf925d2c4057058d51e3543f2b3a21"
+    },
+    {
+      "path": "upgrade_summary.json",
+      "bytes": 2588,
+      "sha256": "1501b9c961ba7b3dec166b25fe83bdc957c4f6c4cc4085879c184adf9b9e398b"
+    }
+  ]
+}

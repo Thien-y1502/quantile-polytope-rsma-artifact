@@ -1,0 +1,43 @@
+{
+  "project_id": "C009",
+  "code_version": "NOT_IMPLEMENTED_PENDING_PI_AUTHORIZATION",
+  "environment": {
+    "status": "NOT_CREATED",
+    "planned": "Python/Octave versions to be frozen after authorization"
+  },
+  "hardware": {
+    "status": "NOT_USED"
+  },
+  "datasets": [
+    "D1: NOT_ACQUIRED",
+    "D2: NOT_ACQUIRED"
+  ],
+  "configs": [
+    "experiment_contract.json",
+    "ledgers/metric_registry.json"
+  ],
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "raw_results": [
+    "NOT_TESTED"
+  ],
+  "processed_results": [
+    "NOT_TESTED"
+  ],
+  "figure_table_generation": [
+    "NOT_STARTED"
+  ],
+  "known_failures": [
+    "Rolling conformal coverage is not distribution-free under arbitrary temporal dependence.",
+    "The robust polytope may become empty under severe shift or tight QoS.",
+    "A learned proposal may not improve end-to-end latency after verification/fallback."
+  ],
+  "secrets_removed": true,
+  "personal_paths_removed": true,
+  "license_status": "Dossier text/metadata only; third-party full text/code/data not redistributed; candidate code license TBD."
+}

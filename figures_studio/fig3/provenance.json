@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T21:25:35.223374+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "f0fa9e459ab019a5d1534dd19297156694e9e1add242d28f0e6cad11f560599d"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "45313c755ce335c4324001209244e9bfc7b4405bb51585d4d6799a770eb90232"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "6149537de02f97063e6ca645bf7bbfee7aacf10eb105696365c4925d9c84d1ab"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "f741d8bade5796f86102d3ee6f3d17d115d200a4aa4a6060f4ef48f63120d35c"
+    }
+  ],
+  "notes": "Synthetic 80-ep and Sionna UMi 16-ep outage comparisons."
+}

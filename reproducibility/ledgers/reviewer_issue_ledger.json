@@ -1,0 +1,107 @@
+{
+  "project_id": "C009",
+  "issues": [
+    {
+      "issue_id": "C009-R1",
+      "source_kind": "INTERNAL_REVIEW",
+      "source_reference": "two-pass adversarial review 2026-11-05",
+      "exact_location": "REVIEW_PASS_1.md / REVIEW_PASS_2.md",
+      "root_cause": "NOVELTY_COMPOSITION",
+      "scientific_impact": "The method may be a composition of known modules.",
+      "required_evidence": "Full-text equivalence matrix showing the exact joint object and theorem consequence.",
+      "response_or_fix": "Specified in experiment contract; remains open until independently verified.",
+      "affected_artifacts": [
+        "THEORY_AND_PROOFS.md",
+        "experiment_contract.json",
+        "ledgers/claim_ledger.json"
+      ],
+      "verification_state": "OPEN",
+      "external_editorial_decision_verified": false
+    },
+    {
+      "issue_id": "C009-R2",
+      "source_kind": "INTERNAL_REVIEW",
+      "source_reference": "two-pass adversarial review 2026-11-05",
+      "exact_location": "REVIEW_PASS_1.md / REVIEW_PASS_2.md",
+      "root_cause": "ASSUMPTION_VACUITY",
+      "scientific_impact": "The guarantee may rely on unverified coverage/completeness/stability assumptions.",
+      "required_evidence": "Held-out assumption diagnostics and explicit failure/abstention behavior.",
+      "response_or_fix": "Specified in experiment contract; remains open until independently verified.",
+      "affected_artifacts": [
+        "THEORY_AND_PROOFS.md",
+        "experiment_contract.json",
+        "ledgers/claim_ledger.json"
+      ],
+      "verification_state": "OPEN",
+      "external_editorial_decision_verified": false
+    },
+    {
+      "issue_id": "C009-R3",
+      "source_kind": "INTERNAL_REVIEW",
+      "source_reference": "two-pass adversarial review 2026-11-05",
+      "exact_location": "REVIEW_PASS_1.md / REVIEW_PASS_2.md",
+      "root_cause": "BASELINE_FAIRNESS",
+      "scientific_impact": "Closest methods may be weakened by implementation or budget differences.",
+      "required_evidence": "Public implementations, matched budgets, tuning logs and failed-baseline diagnostics.",
+      "response_or_fix": "Specified in experiment contract; remains open until independently verified.",
+      "affected_artifacts": [
+        "THEORY_AND_PROOFS.md",
+        "experiment_contract.json",
+        "ledgers/claim_ledger.json"
+      ],
+      "verification_state": "OPEN",
+      "external_editorial_decision_verified": false
+    },
+    {
+      "issue_id": "C009-R4",
+      "source_kind": "INTERNAL_REVIEW",
+      "source_reference": "two-pass adversarial review 2026-11-05",
+      "exact_location": "REVIEW_PASS_1.md / REVIEW_PASS_2.md",
+      "root_cause": "STATISTICAL_PSEUDOREPLICATION",
+      "scientific_impact": "Time points/grid nodes may be counted as independent evidence.",
+      "required_evidence": "Analysis at declared independent region-wave/case/trace-seed unit.",
+      "response_or_fix": "Specified in experiment contract; remains open until independently verified.",
+      "affected_artifacts": [
+        "THEORY_AND_PROOFS.md",
+        "experiment_contract.json",
+        "ledgers/claim_ledger.json"
+      ],
+      "verification_state": "OPEN",
+      "external_editorial_decision_verified": false
+    },
+    {
+      "issue_id": "C009-R5",
+      "source_kind": "INTERNAL_REVIEW",
+      "source_reference": "two-pass adversarial review 2026-11-05",
+      "exact_location": "REVIEW_PASS_1.md / REVIEW_PASS_2.md",
+      "root_cause": "CERTIFICATE_TOO_CONSERVATIVE",
+      "scientific_impact": "The safe/admissible set may be empty or unusably broad.",
+      "required_evidence": "Coverage-width/performance frontier and infeasibility reporting.",
+      "response_or_fix": "Specified in experiment contract; remains open until independently verified.",
+      "affected_artifacts": [
+        "THEORY_AND_PROOFS.md",
+        "experiment_contract.json",
+        "ledgers/claim_ledger.json"
+      ],
+      "verification_state": "OPEN",
+      "external_editorial_decision_verified": false
+    },
+    {
+      "issue_id": "C009-R6",
+      "source_kind": "INTERNAL_REVIEW",
+      "source_reference": "two-pass adversarial review 2026-11-05",
+      "exact_location": "REVIEW_PASS_1.md / REVIEW_PASS_2.md",
+      "root_cause": "NO_EMPIRICAL_EVIDENCE",
+      "scientific_impact": "No code/data/results exist yet.",
+      "required_evidence": "PI authorization followed by audited implementation and frozen experiment.",
+      "response_or_fix": "Specified in experiment contract; remains open until independently verified.",
+      "affected_artifacts": [
+        "THEORY_AND_PROOFS.md",
+        "experiment_contract.json",
+        "ledgers/claim_ledger.json"
+      ],
+      "verification_state": "OPEN",
+      "external_editorial_decision_verified": false
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "project_id": "C009",
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "The inherited scalar FNM/SINR model is adequate for declared channel regimes.",
+      "proof_role": "safe polytope",
+      "domain_meaning": "Quantile constraints represent physical link outage.",
+      "testable": true,
+      "plausibility_evidence": "source equivalence plus held-out channel fit",
+      "violation_consequence": "Certificate is model-misspecified",
+      "stress_test": "3GPP/DeepMIMO/real-channel OOD",
+      "relaxation_path": "broader ambiguity set or restrict scope"
+    },
+    {
+      "id": "A2",
+      "statement": "Rolling uncertainty sets achieve declared past-conditional/block coverage.",
+      "proof_role": "calibration-to-outage",
+      "domain_meaning": "FNM/SIC shift is captured before unsafe action.",
+      "testable": true,
+      "plausibility_evidence": "held-out environment-block coverage",
+      "violation_consequence": "Safety budget invalid",
+      "stress_test": "abrupt/cyclic/adversarial shift",
+      "relaxation_path": "anytime confidence sequence and conservative fallback"
+    },
+    {
+      "id": "A3",
+      "statement": "Arrival/service second moments are bounded and arrivals lie inside the robust capacity region with slack.",
+      "proof_role": "DPP stability",
+      "domain_meaning": "Queue system is stabilizable.",
+      "testable": true,
+      "plausibility_evidence": "load sweep and capacity-region audit",
+      "violation_consequence": "Queue stability theorem does not apply",
+      "stress_test": "overload and burst tests",
+      "relaxation_path": "admission control/degradation theorem"
+    },
+    {
+      "id": "A4",
+      "statement": "Verifier and lower-quantile computation are numerically sound.",
+      "proof_role": "executed-action feasibility",
+      "domain_meaning": "Every accepted action satisfies exact inequalities.",
+      "testable": true,
+      "plausibility_evidence": "independent integral, LP residual and interval checks",
+      "violation_consequence": "Unsafe action may execute",
+      "stress_test": "near-boundary/ill-conditioned cases",
+      "relaxation_path": "exact fallback with conservative margins"
+    },
+    {
+      "id": "A5",
+      "statement": "The fallback returns a feasible action whenever the robust polytope is nonempty.",
+      "proof_role": "safety preservation",
+      "domain_meaning": "Learning failures do not affect feasibility.",
+      "testable": true,
+      "plausibility_evidence": "exhaustive small-Q oracle and LP certificates",
+      "violation_consequence": "Fallback guarantee fails",
+      "stress_test": "empty/nearly empty polytopes",
+      "relaxation_path": "admission control and explicit infeasibility"
+    }
+  ]
+}

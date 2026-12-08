@@ -1,0 +1,179 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+% Okabe-Ito colorblind-safe publication palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.4}\selectfont\bfseries #1}}
+
+\begin{document}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.3}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  darr/.style={->, line width=1.15pt, dashed, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!42!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% LAYER 1 (TOP): PRE-EVALUATION CALIBRATION LAYER (equal-height cards!)
+% =====================================================================
+\node[box=oiBlue, text width=5.20cm, minimum height=2.60cm] (caltrace) at (0, 0) {
+  \btitle{1. Calibration Traces}\\[4pt]
+  Historical pairs $\{g^{(j)}\}_{j=1}^{n}$ ($60$--$500$ pts)\\
+  Synthetic or Sionna TR 38.901 UMi\\
+  Evaluation gain $g_i(t)$ strictly unseen
+};
+
+\node[box=oiBlue, text width=5.25cm, minimum height=2.60cm, right=1.05cm of caltrace] (kappa) {
+  \btitle{2. Lower-Tail Gain Calibration}\\[4pt]
+  $\widehat{q}_{0.10,i} = \mathrm{Quantile}_{0.10}\{g_i^{(1)},\dots,g_i^{(n)}\}$\\
+  $\kappa_i = \max\{\widehat{q}_{0.10,i} - 0.08,\; 0.05\}$\\
+  Frozen prior to runtime testing
+};
+
+\node[box=oiGreen, text width=5.55cm, minimum height=2.60cm, right=2.75cm of kappa] (poly) {
+  \btitle{3. Quantile Polytope $\mathcal{P}(\kappa)$}\\[4pt]
+  $p_c \ge \tau_c/\kappa_1,\; p_i \ge (\tau_i+\xi_i p_c)/\kappa_i,\; \sum p_j \le P$\\
+  Nonempty test: $F(\kappa) \le P$ ($\tau_c{=}0.12,\tau_i{=}0.16$)\\
+  Frozen constraints $A(\kappa)p \le b(\kappa)$
+};
+
+\draw[oarr, oiBlue] (caltrace.east) -- (kappa.west);
+\draw[oarr, oiBlue] (kappa.east) -- (poly.west);
+
+\node[hdr, text=oiBlue] (L1title) at ($(caltrace.north west) + (0, 0.45cm)$)
+  {Layer 1: Pre-Evaluation Calibration \& Polytope Construction (Frozen Before Slot $t$)};
+\begin{scope}[on background layer]
+  \node[layerframe=oiBlue, fit=(L1title)(caltrace)(kappa)(poly)] (L1box) {};
+\end{scope}
+
+% =====================================================================
+% LAYER 2 (BOTTOM): RUNTIME CANDIDATE GENERATION, ACTION GATE & FALLBACK
+% =====================================================================
+\coordinate (L2topY) at ($(L1box.south) + (0, -1.25cm)$);
+
+% Left column: Proposers aligned flush with caltrace
+\node[box=oiSlate, text width=5.20cm, minimum height=1.60cm, anchor=north west] (warm)
+  at ($(caltrace.west |- L2topY) + (0, -0.78cm)$) {
+  \btitle{4a. Queue Warm Start $\widetilde{p}$}\\[3pt]
+  Observes $(Q_t,\kappa)$ only;\; $\widetilde{p}_c = \tau_c/\kappa_1 + 0.01$\\
+  Balances private slack ($\widetilde{p}_1,\widetilde{p}_2$); $0\%$ viol.
+};
+
+\node[box=oiPurple, text width=5.20cm, minimum height=1.60cm, below=0.48cm of warm] (ppo) {
+  \btitle{4b. Learned PPO / Safe-PPO Policy}\\[3pt]
+  Observes $(Q_t, g_t, t/T)$;\; Raw breaches $\sum p_j \le 1$\\
+  Simplex/Lagrangian push $p_c \to 0$ (violates $\mathcal{P}(\kappa)$)
+};
+
+% Middle column: Exact Verifier aligned cleanly under kappa
+\node[box=oiOrange, text width=5.25cm, minimum height=2.35cm] (ver)
+  at ($(kappa.center |- warm.south)!0.50!(kappa.center |- ppo.north)$) {
+  \btitle{5. Exact Affine Action Verifier}\\[4pt]
+  Checks $\min_j p_j \ge -10^{-9}$ and\\
+  $\varepsilon_{\max}(p) = \max_j (A(\kappa)p - b(\kappa))_j \le 10^{-9}$\\[4pt]
+  Independent of proposer weights or structure
+};
+
+% Orthogonal bus from proposers (4a, 4b) to Verifier (5)
+\coordinate (propBusX) at ($(warm.east)!0.50!(ver.west)$);
+\draw[line width=1.15pt, oiSlate] (warm.east) -- (propBusX |- warm.east);
+\draw[line width=1.15pt, oiPurple] (ppo.east) -- (propBusX |- ppo.east);
+\draw[oarr, oiSlate] (propBusX |- warm.east) |- ($(ver.west) + (0, 0.28cm)$);
+\draw[oarr, oiPurple] (propBusX |- ppo.east) |- ($(ver.west) + (0, -0.28cm)$);
+
+% Right column: Accept & Fallback aligned flush under poly
+\node[box=oiGreen, text width=5.55cm, minimum height=1.65cm] (accept)
+  at ($(poly.center |- warm.center)$) {
+  \btitle{6a. Accept Candidate ($1$ Verifier Call)}\\[3pt]
+  Execute $p_t = \widetilde{p}$ directly ($100\%$ UMi warm start)\\
+  Lowers $g_{i,\mathrm{crit}} \approx 0.390 \implies 0.0000$ UMi outage
+};
+
+\node[box=oiGold, text width=5.55cm, minimum height=1.65cm] (fallback)
+  at ($(poly.center |- ppo.center)$) {
+  \btitle{6b. Reduced-Grid Fallback ($22$ Calls)}\\[3pt]
+  Rejects $100\%$ of Raw/Simplex/Lagrangian PPO\\
+  Solves $21$-point LP ($p_t \in \mathcal{P}(\kappa)$) or empty-set guard
+};
+
+% Strict orthogonal --| Accept/Reject branches with wide horizontal clearance (2.75cm gutter!)
+\coordinate (verTop) at ($(ver.east) + (0, 0.30cm)$);
+\coordinate (verBot) at ($(ver.east) + (0, -0.30cm)$);
+\coordinate (gateBusX) at ($(ver.east)!0.22!(accept.west)$);
+\draw[oarr, oiGreen]  (verTop) -- (gateBusX |- verTop) |- (accept.west);
+\node[lblpill, text=oiGreen, draw=oiGreen!65, line width=0.6pt]
+  at ($(gateBusX |- accept.west)!0.50!(accept.west) + (0, 0.42cm)$) {Valid ($\varepsilon_{\max} \le 10^{-9}$)};
+
+\draw[oarr, oiOrange] (verBot) -- (gateBusX |- verBot) |- (fallback.west);
+\node[lblpill, text=oiOrange, draw=oiOrange!65, line width=0.6pt]
+  at ($(gateBusX |- fallback.west)!0.50!(fallback.west) + (0, -0.42cm)$) {Reject ($\varepsilon_{\max} > 10^{-9}$)};
+
+% Queue update & certification boundary footer spanning exact width warm.west .. accept.east
+\path let \p1=(warm.west), \p2=(accept.east), \n1={\x2-\x1-13pt} in
+  node[box=oiSlate, text width=\n1, minimum height=1.22cm, anchor=north west] (queuebox)
+  at ($(ppo.south west) + (0, -0.50cm)$) {
+  \btitle{Physical Evaluation \& Certification Boundary (Realized $g_i(t)$ Enters Service Here)}\\[3pt]
+  Fluid queue: $Q_i(t{+}1) = \bigl[Q_i(t) + A_i(t) - r_i(p_t, g_i(t))\bigr]_+$;\quad
+  Admissible $p_t \in \mathcal{P}(\kappa)$ enforces common and private bounds, whereas simplex projection\\
+  enforces only $\sum p_j \le P$ (allowing $p_c \to 0$). Because $\tau_i = 0.16 < 2^{0.22}-1 \approx 0.1647$, private-power slack prevents outage rather than affine check alone.
+};
+
+% Clean orthogonal routing from 6a & 6b down to physical evaluation boundary
+\draw[oarr, oiSlate, dashed] (fallback.south) -- (fallback.south |- queuebox.north);
+\coordinate (rightBusX) at ($(accept.east) + (0.42cm, 0)$);
+\draw[oarr, oiGreen, dashed] (accept.east) -- (rightBusX |- accept.east) |- ($(queuebox.east) + (0, 0.10cm)$);
+
+% Layer 2 header placed strictly on the LEFT above warm so middle entry channel is 100% CLEAR!
+\node[hdr, text=oiOrange] (L2title) at ($(warm.north west) + (0, 0.45cm)$)
+  {Layer 2: Runtime Action Gate};
+\begin{scope}[on background layer]
+  \coordinate (L2right) at ($(rightBusX) + (0.20cm, 0)$);
+  \node[layerframe=oiOrange, fit=(L2title)(warm)(ppo)(ver)(accept)(fallback)(queuebox)(L2right)] (L2box) {};
+\end{scope}
+
+% Cross-layer orthogonal drop from Layer 1 Polytope (poly.south) -> Verifier (ver.north), 100% clear of L2title!
+\coordinate (midLayerY) at ($(L1box.south)!0.50!(L2box.north)$);
+\coordinate (polyDropX) at ($(poly.south) + (-1.0cm, 0)$);
+\draw[darr, oiBlue, line width=1.25pt]
+  (polyDropX |- poly.south) -- (polyDropX |- midLayerY) -| (ver.north);
+\node[lblpill, text=oiBlue, draw=oiBlue!75, line width=0.7pt]
+  at ($(polyDropX |- midLayerY)!0.50!(ver.north |- midLayerY)$) {Frozen $(A(\kappa),\, b(\kappa))$ constraints};
+
+\end{tikzpicture}
+\end{document}

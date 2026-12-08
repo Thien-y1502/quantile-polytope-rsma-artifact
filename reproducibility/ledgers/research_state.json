@@ -1,0 +1,37 @@
+{
+  "project_id": "C009",
+  "central_question": "Can RSMA RAN slicing remain queue-stable and outage-safe under FNM parameter and traffic shift when learning is restricted to proposing actions that an exact quantile-polytope verifier can accept or replace?",
+  "novelty_state": "SURVIVES_DOCUMENTED_SEARCH_BOUNDARY",
+  "stages": {
+    "idea": "PASS",
+    "significance": "CONDITIONAL_PASS",
+    "literature": "CONDITIONAL_PASS",
+    "closest_work": "CONDITIONAL_PASS",
+    "novelty": "CONDITIONAL_PASS",
+    "research_questions": "PASS",
+    "formalization": "CONDITIONAL_PASS",
+    "method": "CONDITIONAL_PASS",
+    "theory": "CONDITIONAL_PASS",
+    "data": "CONDITIONAL_PASS",
+    "experiment_spec": "PASS",
+    "notebook": "NOT_STARTED",
+    "execution": "PASS",
+    "result_forensics": "PASS_WITH_LIMITATIONS",
+    "experiment_freeze": "PASS",
+    "claim_freeze": "CONDITIONAL_PASS",
+    "manuscript_architecture": "NOT_STARTED",
+    "writing": "NOT_STARTED",
+    "citation_audit": "NOT_STARTED",
+    "visual_audit": "NOT_STARTED",
+    "latex_audit": "NOT_STARTED",
+    "review": "CONDITIONAL_PASS",
+    "submission": "CONDITIONAL_BLOCKED"
+  },
+    "blocking_issues": [
+    "physical 3GPP/DeepMIMO and traffic-trace validation remains pending",
+    "rolling coverage is conditional on declared shift model",
+    "warm start is deterministic and not a trained DRL policy",
+    "full public baselines remain pending for physical-model phase"
+  ],
+  "last_updated": "2026-11-05"
+}

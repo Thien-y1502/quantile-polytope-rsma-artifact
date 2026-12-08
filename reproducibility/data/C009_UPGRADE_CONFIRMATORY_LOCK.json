@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_UPGRADE_CONFIRMATORY_LOCK_OPENED",
+  "config_sha256": "89d09300c03b83c719d28148ae4e1d6d129d300d54a421b03d6378abdd2591e2",
+  "episode_count": 16,
+  "regime_counts": {
+    "nominal": 4,
+    "shift": 4,
+    "traffic_burst": 4,
+    "combined": 4
+  },
+  "episode_digest": "296b1923a3d79661135ae8f5c43c19d1a5f71ff5be542b525328eedfd67241d4",
+  "opened_at_utc": "2026-11-06T10:00:00Z",
+  "reuse_policy": "single upgrade confirmatory opening; any redesign demotes this run and requires a new lock"
+}

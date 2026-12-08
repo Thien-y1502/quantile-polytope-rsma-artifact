@@ -1,0 +1,10 @@
+{
+  "figure_id": "fig3",
+  "title": "Synthetic and Sionna-UMi user-slot outage across four regimes",
+  "palette": "Okabe-Ito",
+  "source_sha256": "f741d8bade5796f86102d3ee6f3d17d115d200a4aa4a6060f4ef48f63120d35c",
+  "upstream_sources": {
+    "synthetic_episodes.csv": "a0d0d897c87529293c054582a4d5257bd66c46340da67744d33d43812e3f14a9",
+    "upgrade_episodes.csv": "540212a0746324a1f90056c220d3015f0ae794085648fa983ddcd738e5a727b3"
+  }
+}

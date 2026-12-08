@@ -1,0 +1,14 @@
+{
+  "status": "FROZEN_CONFIRMATORY_LOCK_OPENED_FOR_SINGLE_EXECUTION",
+  "config_sha256": "0abc8932cfe3ed9061c40c3b8b5482fcd8273ce62d4b5a03e4ab1109b3e29c92",
+  "episode_count": 80,
+  "regime_counts": {
+    "nominal": 20,
+    "shift": 20,
+    "traffic_burst": 20,
+    "combined": 20
+  },
+  "episode_digest": "6be0dc2a13618ad6551d4a2068a3f05930376ac638b1ef5207ad5d7d2cec6bdd",
+  "opened_at_utc": "2026-11-06T09:00:00Z",
+  "reuse_policy": "single confirmatory opening; redesign demotes this run and requires a new lock"
+}

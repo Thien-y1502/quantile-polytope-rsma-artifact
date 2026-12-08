@@ -1,0 +1,69 @@
+{
+  "project_id": "C009",
+  "claims": [
+    {
+      "id": "C009-C1",
+      "text": "Within the documented search boundary, no inspected work couples exact FNM outage quantiles, RSMA safe polytopes, rolling shift calibration, slice queues and a verifier-backed DPP guarantee.",
+      "type": "novelty_positioning",
+      "status": "INFERRED",
+      "scope": "documented search boundary through 2026-11-05",
+      "evidence": [
+        {
+          "type": "literature_audit",
+          "location": "ledgers/literature_ledger.json and CLOSEST_WORK_MATRIX.md"
+        }
+      ],
+      "manuscript_allowed": false,
+      "allowed_sections": [],
+      "contradicting_evidence": [
+        "Rolling conformal coverage is not distribution-free under arbitrary temporal dependence.",
+        "The robust polytope may become empty under severe shift or tight QoS.",
+        "A learned proposal may not improve end-to-end latency after verification/fallback."
+      ]
+    },
+    {
+      "id": "C009-C2",
+      "text": "The formal conditional theorems in THEORY_AND_PROOFS.md follow from their stated assumptions.",
+      "type": "theoretical",
+      "status": "DERIVED",
+      "scope": "minimal declared mathematical model only; open premises excluded",
+      "evidence": [
+        {
+          "type": "derivation",
+          "location": "THEORY_AND_PROOFS.md"
+        }
+      ],
+      "manuscript_allowed": false,
+      "allowed_sections": [],
+      "contradicting_evidence": [
+        "No independent formal proof checker/human review yet"
+      ]
+    },
+    {
+      "id": "C009-C3",
+      "text": "The proposed method outperforms strong baselines on the frozen primary metrics.",
+      "type": "comparative",
+      "status": "UNVERIFIED",
+      "scope": "future held-out experiment",
+      "evidence": [],
+      "manuscript_allowed": false,
+      "allowed_sections": [],
+      "contradicting_evidence": [
+        "NOT_TESTED"
+      ]
+    },
+    {
+      "id": "C009-C4",
+      "text": "The proposed certificate achieves its target empirical coverage/safety rate.",
+      "type": "robustness_generalization",
+      "status": "UNVERIFIED",
+      "scope": "future held-out regimes only",
+      "evidence": [],
+      "manuscript_allowed": false,
+      "allowed_sections": [],
+      "contradicting_evidence": [
+        "NOT_TESTED"
+      ]
+    }
+  ]
+}

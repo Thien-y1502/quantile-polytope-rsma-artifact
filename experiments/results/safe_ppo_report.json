@@ -1,0 +1,21 @@
+{
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A2000 8GB Laptop GPU",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "ppo_timesteps": 24000,
+  "synthetic_kappa": [
+    1.0265362726998195,
+    0.9356554511619105
+  ],
+  "umi_kappa": [
+    0.9099823706742665,
+    0.9021182061156269
+  ],
+  "elapsed_seconds": 1888.36
+}

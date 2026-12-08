@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig2",
+  "title": "Rate-threshold gap and polytope feasibility margin sensitivity",
+  "palette": "Okabe-Ito",
+  "source_sha256": "ba83269aec349f66a2dd6f821a0b560a741b0be36d52837c5775993245fdc99d",
+  "upstream_sources": {
+    "upgrade_episodes.csv": "540212a0746324a1f90056c220d3015f0ae794085648fa983ddcd738e5a727b3"
+  }
+}

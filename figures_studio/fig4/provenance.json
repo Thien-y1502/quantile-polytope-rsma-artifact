@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T21:25:37.754284+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "c7b528483d764a25159558f44eb3456a662cbf7e640ba2ee98a0e5fe1d8562ba"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "8e915e91e5ea2aaf375085bbafcb102aeae637285e035c2e2291edb6f2e0e35d"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "3ad0675b47156ef5e46f7596a0f6dffcdfa4a76981d04da73ed841633b9685d0"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "475cf6b450445921848d1fa489e996fae2346fc33b579e127326323436b6e665"
+    }
+  ],
+  "notes": "Admissibility vs outage and 16 paired UMi episode differences."
+}

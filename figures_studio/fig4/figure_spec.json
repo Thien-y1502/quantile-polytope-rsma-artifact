@@ -1,0 +1,9 @@
+{
+  "figure_id": "fig4",
+  "title": "Certificate validity versus outage trade-off and paired episode differences",
+  "palette": "Okabe-Ito",
+  "source_sha256": "475cf6b450445921848d1fa489e996fae2346fc33b579e127326323436b6e665",
+  "upstream_sources": {
+    "upgrade_episodes.csv": "540212a0746324a1f90056c220d3015f0ae794085648fa983ddcd738e5a727b3"
+  }
+}

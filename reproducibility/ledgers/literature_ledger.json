@@ -1,0 +1,430 @@
+{
+  "project_id": "C009",
+  "search_boundary": {
+    "date_started": "2026-11-05",
+    "last_refreshed": "2026-11-05",
+    "sources": [
+      "Crossref",
+      "publisher/DOI landing pages",
+      "accessible full texts",
+      "OpenAlex discovery records",
+      "local supplied lineage"
+    ],
+    "date_range": "Foundational works through 2026-11-05; emphasis 2021-2026",
+    "query_families": [
+      "terminology and historical",
+      "exact-object and mathematical-equivalence",
+      "representation and reparameterization",
+      "objective and update-rule",
+      "cross-domain mechanism",
+      "closest work forward/backward citations"
+    ],
+    "forward_backward_snowballing": true,
+    "unresolved_access_gaps": [
+      "Some subscription full texts were unavailable; their records are not used for equation-level claims.",
+      "2026 indexing is still evolving; refresh is mandatory immediately before manuscript claim freeze."
+    ]
+  },
+  "papers": [
+    {
+      "id": "R01",
+      "title": "Independent Deep Reinforcement Learning for Optimization of RSMA-Enabled Hybrid RAN Slicing",
+      "year": 2026,
+      "venue": "IEEE Transactions on Vehicular Technology",
+      "publication_type": "journal",
+      "doi": "10.1109/TVT.2025.3591037",
+      "url": "https://doi.org/10.1109/TVT.2025.3591037",
+      "closest_work": true,
+      "problem": "RSMA-enabled hybrid RAN slicing",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "multi-agent slice allocation",
+      "method": "2IADDPG with constraint action reselection",
+      "evaluation": "mMTC/URLLC/eMBB simulations",
+      "limitations": "Generic DRL slicing occupied; no FNM analytic certificate or queue theorem",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Robust Unsupervised Learning for Wireless Resource Allocation Under Channel Distribution Shift",
+      "year": 2026,
+      "venue": "IEEE Transactions on Machine Learning in Communications and Networking",
+      "publication_type": "journal",
+      "doi": "10.1109/TMLCN.2026.3736371",
+      "url": "https://doi.org/10.1109/TMLCN.2026.3736371",
+      "closest_work": true,
+      "problem": "Wireless RA under channel shift",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "DRO on optimality gap",
+      "method": "UAT/EUAT robust unsupervised learning",
+      "evaluation": "3GPP, DeepMIMO and real channels",
+      "limitations": "Strong collision for generic shift robustness; not FNM-RSMA safe polytope plus queue certificate",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Causal Online Learning of Safe Regions in Cloud Radio Access Networks",
+      "year": 2026,
+      "venue": "IEEE Transactions on Mobile Computing",
+      "publication_type": "journal",
+      "doi": "10.1109/TMC.2026.3725352",
+      "url": "https://doi.org/10.1109/TMC.2026.3725352",
+      "closest_work": true,
+      "problem": "Learn safe Cloud-RAN regions online",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "causal GP safe region",
+      "method": "passive safe seed plus active interventions",
+      "evaluation": "5G testbed and simulation",
+      "limitations": "Safe-region learning occupied; candidate requires analytic FNM action verification",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "DT-RL: a digital twin–driven reinforcement learning framework for proactive slice admission and predictive QoS assurance in 6G networks",
+      "year": 2026,
+      "venue": "Scientific Reports",
+      "publication_type": "journal",
+      "doi": "10.1038/s41598-026-65587-1",
+      "url": "https://doi.org/10.1038/s41598-026-65587-1",
+      "closest_work": false,
+      "problem": "Slice admission under nonstationarity",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "digital-twin RL policy",
+      "method": "predictive RL",
+      "evaluation": "traffic-burst simulations",
+      "limitations": "No analytic outage/queue certificate",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "A Study on the Robustness of a DNN Under Scenario Shifts for Power Control in Cell-Free Massive MIMO",
+      "year": 2025,
+      "venue": "Sensors",
+      "publication_type": "journal",
+      "doi": "10.3390/s25133845",
+      "url": "https://doi.org/10.3390/s25133845",
+      "closest_work": false,
+      "problem": "DNN robustness to scenario shift",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "power-control predictor",
+      "method": "DNN and distribution tests",
+      "evaluation": "cell-free scenarios",
+      "limitations": "Different access scheme and no verifier/fallback theorem",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Rate-Splitting Multiple Access to Mitigate the Curse of Mobility in (Massive) MIMO Networks",
+      "year": 2021,
+      "venue": "IEEE Transactions on Communications",
+      "publication_type": "journal",
+      "doi": "10.1109/TCOMM.2021.3098695",
+      "url": "https://doi.org/10.1109/TCOMM.2021.3098695",
+      "closest_work": false,
+      "problem": "Robust RSMA under mobility/imperfect CSIT",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "robust rate and power allocation",
+      "method": "analytical/optimization design",
+      "evaluation": "mobility scenarios",
+      "limitations": "No FNM or network-slicing queue state",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Outage probability and throughput analysis of rate-splitting multiple access in shadowing environments",
+      "year": 2026,
+      "venue": "ICT Express",
+      "publication_type": "journal",
+      "doi": "10.1016/j.icte.2026.07.024",
+      "url": "https://doi.org/10.1016/j.icte.2026.07.024",
+      "closest_work": true,
+      "problem": "RSMA under shadowing",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "outage/throughput optimization",
+      "method": "nested bisection and gradient optimization",
+      "evaluation": "lognormal shadowing simulations",
+      "limitations": "Different fading law; no slice queues or shift calibration",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "Stability-Oriented Computation Offloading and Resource Allocation for Stochastic NOMA–MEC Networks",
+      "year": 2026,
+      "venue": "IEEE Transactions on Networking",
+      "publication_type": "journal",
+      "doi": "10.1109/TON.2026.3697304",
+      "url": "https://doi.org/10.1109/TON.2026.3697304",
+      "closest_work": true,
+      "problem": "Queue-stable wireless resource allocation",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "Lyapunov queue controller",
+      "method": "drift-plus-penalty optimization",
+      "evaluation": "stochastic NOMA-MEC simulations",
+      "limitations": "Queue theorem occupied generically; not RSMA/FNM outage certification",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "Fluctuating Nakagami-m Fading Distribution",
+      "year": 2024,
+      "venue": "IEEE Wireless Communications Letters",
+      "publication_type": "journal",
+      "doi": "10.1109/LWC.2024.3353620",
+      "url": "https://doi.org/10.1109/LWC.2024.3353620",
+      "closest_work": true,
+      "problem": "Introduce FNM fading",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "Meijer-G FNM law",
+      "method": "distribution derivation and performance analysis",
+      "evaluation": "data fits and link metrics",
+      "limitations": "Foundation only; no slicing/control",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "Outage, Capacity, and Error Performance of Downlink RSMA-Based Systems: Analysis and Resource Optimization",
+      "year": 2025,
+      "venue": "IEEE Transactions on Communications",
+      "publication_type": "journal",
+      "doi": "10.1109/TCOMM.2025.3538831",
+      "url": "https://doi.org/10.1109/TCOMM.2025.3538831",
+      "closest_work": true,
+      "problem": "Optimize RSMA link performance under Nakagami-m",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "outage/capacity/SER program",
+      "method": "analysis and resource optimization",
+      "evaluation": "downlink simulations",
+      "limitations": "Generic RSMA optimization occupied; no FNM-shift queue certificate",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Energy-Efficient Rate-Splitting Multiple Access: A Deep Reinforcement Learning-Based Framework",
+      "year": 2023,
+      "venue": "IEEE Open Journal of the Communications Society",
+      "publication_type": "journal",
+      "doi": "10.1109/OJCOMS.2023.3322047",
+      "url": "https://doi.org/10.1109/OJCOMS.2023.3322047",
+      "closest_work": false,
+      "problem": "DRL RSMA power/rate allocation",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "energy-efficiency policy",
+      "method": "deep reinforcement learning",
+      "evaluation": "single-cell RSMA simulations",
+      "limitations": "Adding DRL alone is non-novel",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "Deep Reinforcement Learning-Based Resource Allocation for RSMA in LEO Satellite-Terrestrial Networks",
+      "year": 2024,
+      "venue": "IEEE Transactions on Communications",
+      "publication_type": "journal",
+      "doi": "10.1109/TCOMM.2023.3331021",
+      "url": "https://doi.org/10.1109/TCOMM.2023.3331021",
+      "closest_work": false,
+      "problem": "DRL RSMA resource allocation",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "DQN/PPO policy",
+      "method": "deep RL",
+      "evaluation": "LEO terrestrial network",
+      "limitations": "No hard certificate",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "Constrained DRL for Energy Efficiency Optimization in RSMA-Based Integrated Satellite Terrestrial Network",
+      "year": 2023,
+      "venue": "Sensors",
+      "publication_type": "journal",
+      "doi": "10.3390/s23187859",
+      "url": "https://doi.org/10.3390/s23187859",
+      "closest_work": false,
+      "problem": "Constrained RSMA DRL",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "SAC with QoS/power projection",
+      "method": "constrained SAC",
+      "evaluation": "satellite-terrestrial simulations",
+      "limitations": "Projection is not the proposed exact FNM quantile certificate",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "Multi-Objective Optimization-Based GA in PLS of IRS-Assisted PDNOMA Communication",
+      "year": 2024,
+      "venue": "IEEE Access",
+      "publication_type": "journal",
+      "doi": "10.1109/ACCESS.2024.3417619",
+      "url": "https://doi.org/10.1109/ACCESS.2024.3417619",
+      "closest_work": false,
+      "problem": "Multiobjective evolutionary wireless optimization",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "NSGA-II/R-NSGA-II Pareto design",
+      "method": "genetic algorithms",
+      "evaluation": "IRS-assisted PDNOMA",
+      "limitations": "GA/HHO substitution is not novelty",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "Fluctuating Fading Distributions",
+      "year": 2024,
+      "venue": "Wireless Personal Communications",
+      "publication_type": "journal",
+      "doi": "10.1007/s11277-024-11557-7",
+      "url": "https://doi.org/10.1007/s11277-024-11557-7",
+      "closest_work": true,
+      "problem": "Unify fluctuating fading representations",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "alternative fluctuating laws",
+      "method": "distribution construction/analysis",
+      "evaluation": "wireless performance examples",
+      "limitations": "Representation-equivalence collision; special-function rewrite is not novelty",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R16",
+      "title": "The supplied Lan Anh-lineage FNM-RSMA outage and ergodic-rate article",
+      "year": 2024,
+      "venue": "Published user-supplied lineage",
+      "publication_type": "journal",
+      "doi": "",
+      "url": "",
+      "closest_work": true,
+      "problem": "Analyze FNM-RSMA with imperfect SIC",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "common/private SINR and FNM outage law",
+      "method": "closed-form analysis and numerical evaluation",
+      "evaluation": "published article; local PDF hash 95798a...302c43d",
+      "limitations": "Inherited foundation; all reused equations require citation; title/metadata must be copied from the source before manuscript freeze",
+      "verification_status": "PARTIAL",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R17",
+      "title": "Stochastic Network Optimization with Application to Communication and Queueing Systems",
+      "year": 2010,
+      "venue": "Morgan & Claypool",
+      "publication_type": "book",
+      "doi": "",
+      "url": "",
+      "closest_work": false,
+      "problem": "Queue-stable control",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "Lyapunov drift-plus-penalty",
+      "method": "online stochastic optimization",
+      "evaluation": "theory and network examples",
+      "limitations": "Foundation; candidate cannot claim invention of DPP",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R18",
+      "title": "Proof-carrying action verification for safety-constrained wireless reinforcement learning",
+      "year": 2026,
+      "venue": "arXiv",
+      "publication_type": "preprint",
+      "doi": "",
+      "url": "",
+      "closest_work": true,
+      "problem": "Verify learned wireless actions",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "action certificate and fallback",
+      "method": "safe RL with verification",
+      "evaluation": "wireless simulations",
+      "limitations": "Preprint collision; exact equivalence and publication status must be refreshed",
+      "verification_status": "PARTIAL",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R19",
+      "title": "DeepMIMO: A Generic Deep Learning Dataset for Millimeter Wave and Massive MIMO Applications",
+      "year": 2019,
+      "venue": "Information Theory and Applications Workshop",
+      "publication_type": "conference",
+      "doi": "",
+      "url": "",
+      "closest_work": false,
+      "problem": "Provide ray-tracing channel data",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "public channel dataset",
+      "method": "scenario generation",
+      "evaluation": "ray-tracing environments",
+      "limitations": "Dataset only; not evidence of deployment",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    },
+    {
+      "id": "R20",
+      "title": "Rate-Splitting Multiple Access: Fundamentals, Survey, and Future Research Trends",
+      "year": 2022,
+      "venue": "IEEE Communications Magazine",
+      "publication_type": "review",
+      "doi": "10.1109/MCOM.2022.9745785",
+      "url": "https://doi.org/10.1109/MCOM.2022.9745785",
+      "closest_work": false,
+      "problem": "Survey RSMA",
+      "assumptions": "See primary source; scope recorded in synthesis.",
+      "technical_object": "RSMA architecture/taxonomy",
+      "method": "survey",
+      "evaluation": "communications literature",
+      "limitations": "Review/background; not primary method evidence",
+      "verification_status": "VERIFIED",
+      "claims_supported": [
+        "Literature positioning only; no candidate result inferred."
+      ]
+    }
+  ]
+}

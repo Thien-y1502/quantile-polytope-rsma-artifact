@@ -1,0 +1,15 @@
+{
+  "status": "FROZEN_UPGRADE_CONFIRMATORY_LOCK_OPENED",
+  "config_sha256": "991667be3244c4b64935986559f37385351190c7f447a8f75e6e0a5d1e9c5e08",
+  "episode_count": 16,
+  "regime_counts": {
+    "nominal": 4,
+    "shift": 4,
+    "traffic_burst": 4,
+    "combined": 4
+  },
+  "episode_digest": "bf2d6487b86e2824e93a68d68d6cb375f7c8884cfb959134d0eb289fdf845981",
+  "opened_at_utc": "2026-11-06T11:00:00Z",
+  "parent_v1_status": "demoted_after_raw_vs_verified_outage_comparison_was_not_valid_under_certificate_violation",
+  "reuse_policy": "single upgrade confirmatory opening; no further post-result tuning on this line"
+}
