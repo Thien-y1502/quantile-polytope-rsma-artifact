@@ -14,12 +14,12 @@ STUDIO_V2 = ROOT.parent / "_SHARED_Q1_STUDIO_V2"
 if STUDIO_V2.exists() and str(STUDIO_V2) not in sys.path:
     sys.path.insert(0, str(STUDIO_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure  # noqa: E402
+from q1_figure_kit import OI, apply_style, style_axes, add_clean_lateral_callout, place_top_legend, export_figure  # noqa: E402
 
 apply_style(preset="ieee_journal", base_font=10.0, title_font=10.4, tick_font=9.5, legend_font=9.0)
 
 df = pd.read_csv(HERE / "plot_data.csv")
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [1.0, 1.18]}, constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.55), gridspec_kw={"width_ratios": [1.05, 1.05]}, constrained_layout=True)
 
 # Panel (a): 2D Cross-section of P(kappa) on Sionna UMi (from safe_ppo_report kappa = (0.909982, 0.902118))
 k1, k2 = 0.9099823706742665, 0.9021182061156269
@@ -45,20 +45,20 @@ ax1.scatter([pc_warm], [p1_warm], color=OI["green"], marker="o", s=60, zorder=6,
 ax1.scatter([pc_min], [p1_vertex], color=OI["orange"], marker="s", s=56, zorder=6, edgecolor=OI["black"], lw=0.75)
 ax1.scatter([0.005], [0.50], color=OI["purple"], marker="^", s=64, zorder=6, edgecolor=OI["black"], lw=0.75)
 
-ortho_callout(
-    ax1, r"Warm start" + "\n" + r"$g_{\mathrm{crit}} = 0.391$",
-    xy=(pc_warm, p1_warm), xytext=(0.265, 0.430),
-    color=OI["green"], mode="hv", fontsize=8.8,
+add_clean_lateral_callout(
+    ax1, xy=(pc_warm, p1_warm), xytext=(0.265, 0.720),
+    text=r"Warm start" + "\n" + r"$g_{\mathrm{crit}} = 0.391$",
+    color=OI["green"], side="right", ha="center", shrinkB=5.0, fontsize=9.0,
 )
-ortho_callout(
-    ax1, r"Ref. min vertex" + "\n" + r"$g_{\mathrm{crit}} = 0.873$",
-    xy=(pc_min, p1_vertex), xytext=(0.265, 0.250),
-    color=OI["orange"], mode="hv", fontsize=8.8,
+add_clean_lateral_callout(
+    ax1, xy=(pc_min, p1_vertex), xytext=(0.275, 0.335),
+    text=r"Ref. min vertex" + "\n" + r"$g_{\mathrm{crit}} = 0.873$",
+    color=OI["orange"], side="right", ha="center", shrinkB=5.0, fontsize=9.0,
 )
-ortho_callout(
-    ax1, r"Simplex/Lag." + "\n" + r"$p_c \to 0$ (rej.)",
-    xy=(0.005, 0.50), xytext=(0.072, 0.580),
-    color=OI["purple"], mode="vh", fontsize=8.8,
+add_clean_lateral_callout(
+    ax1, xy=(0.005, 0.50), xytext=(0.095, 0.730),
+    text=r"Simplex/Lag." + "\n" + r"$p_c \to 0$ (rej.)",
+    color=OI["purple"], side="right", ha="center", shrinkB=5.0, fontsize=9.0,
 )
 
 ax1.set_xlim(-0.015, 0.39)
@@ -70,11 +70,11 @@ style_axes(ax1)
 
 # Panel (b): 5-Seed Safe-PPO vs Polytope-Verified Sum-Rate (Sionna UMi & Synthetic)
 methods = [
-    ("ppo_raw", r"PPO raw ($P{=}2.37$, viol. $P$ & $\mathcal{P}$)"),
-    ("ppo_simplex", r"Simplex Safe-PPO ($0$ out., $100\%$ $\mathcal{P}$ viol.)"),
-    ("ppo_lagrangian", r"Lagrangian Safe-PPO ($0$ out., $100\%$ $\mathcal{P}$ viol.)"),
-    ("verified_learned", r"Verified warm start ($0\%$ $\mathcal{P}$ viol., $0$ UMi out.)"),
-    ("ppo_simplex_verified", r"Safe-PPO + Gate ($0\%$ $\mathcal{P}$ viol., fallback)"),
+    ("ppo_raw", r"PPO raw" + "\n" + r"($P{=}2.37$, viol. $P, \mathcal{P}$)"),
+    ("ppo_simplex", r"Simplex Safe-PPO" + "\n" + r"($0$ out., $100\%$ $\mathcal{P}$ viol.)"),
+    ("ppo_lagrangian", r"Lagrangian Safe-PPO" + "\n" + r"($0$ out., $100\%$ $\mathcal{P}$ viol.)"),
+    ("verified_learned", r"Verified warm start" + "\n" + r"($0\%$ $\mathcal{P}$ viol., $0$ UMi out.)"),
+    ("ppo_simplex_verified", r"Safe-PPO + Gate" + "\n" + r"($0\%$ $\mathcal{P}$ viol., fallback)"),
 ]
 y = np.arange(len(methods))[::-1]
 h = 0.34
@@ -97,9 +97,9 @@ ax2.set_yticklabels([lbl for _, lbl in methods], fontsize=8.8)
 ax2.set_xlim(0.0, 2.42)
 ax2.set_ylim(-0.60, 5.30)
 ax2.set_xlabel(r"Mean private sum-rate (bits/s/Hz)")
-ax2.set_title(r"(b) 5-Seed Safe-PPO vs. Verified Allocation", loc="left")
+ax2.set_title(r"(b) 5-Seed Safe-PPO vs. Verified", loc="left")
 style_axes(ax2)
-place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
+place_top_legend(fig, ncol=3, fontsize=9.0)
 
 export_figure(
     fig, HERE, "fig6",

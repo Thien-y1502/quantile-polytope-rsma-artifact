@@ -66,11 +66,11 @@
   Frozen prior to runtime testing
 };
 
-\node[box=oiGreen, text width=5.55cm, minimum height=2.60cm, right=2.75cm of kappa] (poly) {
+\node[box=oiGreen, text width=5.85cm, minimum height=2.60cm, right=2.45cm of kappa] (poly) {
   \btitle{3. Quantile Polytope $\mathcal{P}(\kappa)$}\\[4pt]
   $p_c \ge \tau_c/\kappa_1,\; p_i \ge (\tau_i+\xi_i p_c)/\kappa_i,\; \sum p_j \le P$\\
-  Nonempty test: $F(\kappa) \le P$ ($\tau_c{=}0.12,\tau_i{=}0.16$)\\
-  Frozen constraints $A(\kappa)p \le b(\kappa)$
+  Nonempty test: $F(\kappa) \le P$\\
+  ($\tau_c{=}0.12,\;\tau_i{=}0.16$);\; $A(\kappa)p \le b(\kappa)$
 };
 
 \draw[oarr, oiBlue] (caltrace.east) -- (kappa.west);
@@ -85,7 +85,7 @@
 % =====================================================================
 % LAYER 2 (BOTTOM): RUNTIME CANDIDATE GENERATION, ACTION GATE & FALLBACK
 % =====================================================================
-\coordinate (L2topY) at ($(L1box.south) + (0, -1.25cm)$);
+\coordinate (L2topY) at ($(L1box.south) + (0, -1.75cm)$);
 
 % Left column: Proposers aligned flush with caltrace
 \node[box=oiSlate, text width=5.20cm, minimum height=1.60cm, anchor=north west] (warm)
@@ -102,11 +102,11 @@
 };
 
 % Middle column: Exact Verifier aligned cleanly under kappa
-\node[box=oiOrange, text width=5.25cm, minimum height=2.35cm] (ver)
+\node[box=oiOrange, text width=5.70cm, minimum height=2.35cm] (ver)
   at ($(kappa.center |- warm.south)!0.50!(kappa.center |- ppo.north)$) {
   \btitle{5. Exact Affine Action Verifier}\\[4pt]
   Checks $\min_j p_j \ge -10^{-9}$ and\\
-  $\varepsilon_{\max}(p) = \max_j (A(\kappa)p - b(\kappa))_j \le 10^{-9}$\\[4pt]
+  $\varepsilon_{\max}(p) = \max_j\,(A(\kappa)p - b(\kappa))_j \le 10^{-9}$\\[4pt]
   Independent of proposer weights or structure
 };
 
@@ -168,12 +168,12 @@
 \end{scope}
 
 % Cross-layer orthogonal drop from Layer 1 Polytope (poly.south) -> Verifier (ver.north), 100% clear of L2title!
-\coordinate (midLayerY) at ($(L1box.south)!0.50!(L2box.north)$);
+\coordinate (midLayerY) at ($(L1box.south)!0.44!(L2box.north)$);
 \coordinate (polyDropX) at ($(poly.south) + (-1.0cm, 0)$);
 \draw[darr, oiBlue, line width=1.25pt]
   (polyDropX |- poly.south) -- (polyDropX |- midLayerY) -| (ver.north);
-\node[lblpill, text=oiBlue, anchor=south]
-  at ($(polyDropX |- midLayerY)!0.50!(ver.north |- midLayerY) + (0, 2.5pt)$) {Frozen $(A(\kappa),\, b(\kappa))$ constraints};
+\node[lblpill, text=oiBlue, anchor=north]
+  at ($(polyDropX |- midLayerY)!0.50!(ver.north |- midLayerY) + (0, -3pt)$) {Frozen $(A(\kappa),\, b(\kappa))$ constraints};
 
 \end{tikzpicture}
 \end{document}

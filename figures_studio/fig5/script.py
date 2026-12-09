@@ -14,7 +14,7 @@ STUDIO_V2 = ROOT.parent / "_SHARED_Q1_STUDIO_V2"
 if STUDIO_V2.exists() and str(STUDIO_V2) not in sys.path:
     sys.path.insert(0, str(STUDIO_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure  # noqa: E402
+from q1_figure_kit import OI, apply_style, style_axes, add_clean_lateral_callout, format_sci_tex, export_figure  # noqa: E402
 
 apply_style(preset="ieee_journal", base_font=10.0, title_font=10.4, tick_font=9.5, legend_font=9.0)
 
@@ -26,13 +26,13 @@ order = ["verified_learned", "exact_robust_dpp", "ppo_raw", "ppo_verified"]
 xlabels = ["Verified\nwarm start", "Reduced-grid\nref.", "PPO raw\n(invalid)", "PPO\nverified"]
 cols = [OI["blue"], OI["orange"], OI["purple"], OI["green"]]
 mks = ["o", "s", "D", "v"]
-notes = ["1 verifier", "21 grid calls\n(1 algebraic)", "1 inference\n(breaches $P$)", "1 ver. +\n21 fallback"]
+notes = ["1 verifier", "21 grid calls; 1 alg.", "1 inference; breaches $P$", "1 ver. + 21 fallback"]
 
 vals = [float(df[df.method == m].iloc[0].mean_calls) for m in order]
 for idx, (v, col, mk, note) in enumerate(zip(vals, cols, mks, notes)):
     ax1.vlines(idx, 0, v, color=col, lw=3.2, alpha=0.80)
     ax1.scatter([idx], [v], color=col, marker=mk, s=60, zorder=5, edgecolor=OI["black"], lw=0.7)
-    ax1.text(idx, v + 1.2, f"{v:.0f}\n({note})", ha="center", va="bottom", fontsize=8.8, color=OI["slate"])
+    ax1.text(idx, v + 1.2, f"{v:.0f}\n({note})", ha="center", va="bottom", fontsize=8.6, color=OI["slate"])
 
 ax1.set_xticks(range(4))
 ax1.set_xticklabels(xlabels)
@@ -55,21 +55,22 @@ for m, (name, col, mk, txt_xy, mode) in cfg.items():
     yo = float(row.mean_outage)
     xplot = xq + (0.000010 if m in ("ppo_raw", "ppo_verified") else 0.0)
     ax2.scatter([xplot], [yo], color=col, marker=mk, s=64, zorder=5, edgecolor=OI["black"], lw=0.75)
-    ortho_callout(
-        ax2, f"{name} ($Q={xq:.1e}$)",
-        xy=(xplot, yo), xytext=txt_xy,
-        color=col, mode=mode, fontsize=8.6,
+    q_tex = format_sci_tex(xq, sig=1)[1:-1]
+    add_clean_lateral_callout(
+        ax2, xy=(xplot, yo), xytext=txt_xy,
+        text=f"{name} ($Q = {q_tex}$)",
+        color=col, side="right", ha="center", shrinkB=5.0, fontsize=9.0,
     )
 
 ax2.text(
-    0.000090, 0.122,
-    "Light offered load:\n0.0216–0.0292 / slot\n$\\ll 0.22$ rate target",
-    fontsize=8.6, color=OI["slate"], ha="center",
+    0.000090, 0.155,
+    "Light offered load:\n0.0216\u20130.0292 / slot\n$\\ll 0.22$ rate target",
+    fontsize=8.6, color=OI["slate"], ha="center", va="top",
     bbox=dict(boxstyle="round,pad=0.24", fc="#F6F8FA", ec=OI["slate"], lw=0.8),
 )
 
 ax2.set_xlim(-0.00004, 0.00038)
-ax2.set_ylim(-0.012, 0.152)
+ax2.set_ylim(-0.012, 0.178)
 ax2.set_xlabel(r"Mean aggregate queue $Q_1 + Q_2$ (fluid units)")
 ax2.set_ylabel("Mean user-slot outage fraction")
 ax2.set_title("(b) Light-Load Queue vs. Outage (UMi)", loc="left")
