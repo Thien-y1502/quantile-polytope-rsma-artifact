@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility code, Sionna UMi & synthetic channel benchmarks, 5-seed Safe-PPO ablation results, and V2 vector figure studio.
+Reproducibility code, Sionna UMi & synthetic channel benchmarks, 5-seed Safe-PPO & Euclidean polytope projection ablations, and V2 vector figure studio.
 
 ## Repository Structure
 

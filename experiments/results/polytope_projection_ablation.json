@@ -1,0 +1,143 @@
+{
+  "umi_kappa": [
+    0.9099823706742665,
+    0.9021182061156269
+  ],
+  "synthetic_kappa": [
+    1.0265362726998195,
+    0.9356554511619105
+  ],
+  "projected_actions": {
+    "sionna_umi_16ep": {
+      "euclidean_proj_boundary": [
+        0.13187068658383352,
+        0.43406465670808325,
+        0.43406465670808325
+      ],
+      "euclidean_proj_uniform": [
+        0.3333331418706866,
+        0.3333334290646567,
+        0.3333334290646567
+      ]
+    },
+    "synthetic_80ep": {
+      "euclidean_proj_boundary": [
+        0.1168979737557245,
+        0.44155101312213774,
+        0.44155101312213774
+      ],
+      "euclidean_proj_uniform": [
+        0.33333312689796374,
+        0.3333334365510181,
+        0.3333334365510181
+      ]
+    }
+  },
+  "summary": [
+    {
+      "benchmark": "sionna_umi_16ep",
+      "method": "exact_robust_dpp",
+      "n_episodes": 16,
+      "outage_rate_mean": 0.06927083333333334,
+      "outage_rate_sd": 0.09409504405023048,
+      "sum_rate_mean": 0.9653232768253466,
+      "mean_queue_mean": 0.0003020563813153016,
+      "p99_queue_mean": 0.0034741119011485527,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    },
+    {
+      "benchmark": "sionna_umi_16ep",
+      "method": "verified_learned",
+      "n_episodes": 16,
+      "outage_rate_mean": 0.0,
+      "outage_rate_sd": 0.0,
+      "sum_rate_mean": 0.9928324204384356,
+      "mean_queue_mean": 0.0,
+      "p99_queue_mean": 0.0,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    },
+    {
+      "benchmark": "sionna_umi_16ep",
+      "method": "euclidean_proj_boundary",
+      "n_episodes": 16,
+      "outage_rate_mean": 0.0,
+      "outage_rate_sd": 0.0,
+      "sum_rate_mean": 1.003436530249254,
+      "mean_queue_mean": 0.0,
+      "p99_queue_mean": 0.0,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    },
+    {
+      "benchmark": "sionna_umi_16ep",
+      "method": "euclidean_proj_uniform",
+      "n_episodes": 16,
+      "outage_rate_mean": 0.0,
+      "outage_rate_sd": 0.0,
+      "sum_rate_mean": 0.7861515733340785,
+      "mean_queue_mean": 1.5634782136653668e-06,
+      "p99_queue_mean": 0.0,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    },
+    {
+      "benchmark": "synthetic_80ep",
+      "method": "exact_robust_dpp",
+      "n_episodes": 80,
+      "outage_rate_mean": 0.07427083333333333,
+      "outage_rate_sd": 0.07507695009323694,
+      "sum_rate_mean": 1.0643121858546716,
+      "mean_queue_mean": 0.00021292020066829902,
+      "p99_queue_mean": 0.0029168003086812574,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    },
+    {
+      "benchmark": "synthetic_80ep",
+      "method": "verified_learned",
+      "n_episodes": 80,
+      "outage_rate_mean": 2.6041666666666665e-05,
+      "outage_rate_sd": 0.00023292374765622809,
+      "sum_rate_mean": 1.0864374694075725,
+      "mean_queue_mean": 5.151270677530113e-06,
+      "p99_queue_mean": 0.0,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 5.208333333333333e-05
+    },
+    {
+      "benchmark": "synthetic_80ep",
+      "method": "euclidean_proj_boundary",
+      "n_episodes": 80,
+      "outage_rate_mean": 0.0,
+      "outage_rate_sd": 0.0,
+      "sum_rate_mean": 1.0976862264806226,
+      "mean_queue_mean": 2.0629186624077726e-06,
+      "p99_queue_mean": 0.0,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    },
+    {
+      "benchmark": "synthetic_80ep",
+      "method": "euclidean_proj_uniform",
+      "n_episodes": 80,
+      "outage_rate_mean": 0.0,
+      "outage_rate_sd": 0.0,
+      "sum_rate_mean": 0.8492224348022,
+      "mean_queue_mean": 1.7213895844544477e-05,
+      "p99_queue_mean": 0.0,
+      "certificate_violation_mean": 0.0,
+      "power_violation_mean": 0.0,
+      "fallback_rate_mean": 0.0
+    }
+  ],
+  "elapsed_seconds": 23.696203400031663
+}

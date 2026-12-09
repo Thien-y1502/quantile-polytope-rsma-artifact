@@ -1,17 +1,13 @@
 {
   "title": "Quantile-Polytope Action Verification for Two-User Rate-Splitting Power Allocation Under Channel and Traffic Shift: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducibility code, Sionna UMi & synthetic channel benchmarks, 5-seed Safe-PPO ablation results, and V2 vector figure studio.",
+  "description": "Reproducibility code, Sionna UMi & synthetic channel benchmarks, 5-seed Safe-PPO & Euclidean polytope projection ablations, and V2 vector figure studio.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",
   "version": "1.0.0",
   "keywords": [
-    "rsma",
-    "safe-rl",
-    "action-verification",
-    "wireless-slicing",
-    "sionna",
-    "quantile-polytope"
+    "reproducibility",
+    "scientific-computing"
   ],
   "creators": [
     {

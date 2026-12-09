@@ -18,5 +18,13 @@
   "safe_ppo_training_log.csv": {
     "bytes": 1649,
     "sha256": "2a2161214dbfd3bcc4988c64605644583e085d8f78c828d472024b8198e11008"
+  },
+  "polytope_projection_ablation.csv": {
+    "bytes": 1131,
+    "sha256": "8472f0846821eb355ba6f0c548b7f97ba1aac2c64ea4c583e3a1e9e3d28aeb83"
+  },
+  "polytope_projection_ablation.json": {
+    "bytes": 4284,
+    "sha256": "fc6bd7322b14c629c935c7e1e6e8699f92e4f0220bd1ea893127562947fc2f6d"
   }
 }
