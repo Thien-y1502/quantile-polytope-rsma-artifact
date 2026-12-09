@@ -56,12 +56,12 @@ add_clean_lateral_callout(
     color=OI["orange"], side="right", ha="center", shrinkB=5.0, fontsize=9.0,
 )
 add_clean_lateral_callout(
-    ax1, xy=(0.005, 0.50), xytext=(0.095, 0.730),
+    ax1, xy=(0.005, 0.50), xytext=(0.062, 0.315),
     text=r"Simplex/Lag." + "\n" + r"$p_c \to 0$ (rej.)",
     color=OI["purple"], side="right", ha="center", shrinkB=5.0, fontsize=9.0,
 )
 
-ax1.set_xlim(-0.015, 0.39)
+ax1.set_xlim(-0.025, 0.39)
 ax1.set_ylim(0.14, 0.94)
 ax1.set_xlabel(r"Common-stream power $p_c$")
 ax1.set_ylabel(r"Private-stream power $p_1$")
