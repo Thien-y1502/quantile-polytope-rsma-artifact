@@ -14,12 +14,12 @@ STUDIO_V2 = ROOT.parent / "_SHARED_Q1_STUDIO_V2"
 if STUDIO_V2.exists() and str(STUDIO_V2) not in sys.path:
     sys.path.insert(0, str(STUDIO_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure  # noqa: E402
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure  # noqa: E402
 
 apply_style(preset="ieee_journal", base_font=10.0, title_font=10.4, tick_font=9.5, legend_font=9.0)
 
 df = pd.read_csv(HERE / "plot_data.csv")
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.0, 1.18]}, constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.85), gridspec_kw={"width_ratios": [1.0, 1.18]}, constrained_layout=True)
 
 # Panel (a): 2D Cross-section of P(kappa) on Sionna UMi (from safe_ppo_report kappa = (0.909982, 0.902118))
 k1, k2 = 0.9099823706742665, 0.9021182061156269
@@ -67,7 +67,6 @@ ax1.set_xlabel(r"Common-stream power $p_c$")
 ax1.set_ylabel(r"Private-stream power $p_1$")
 ax1.set_title(r"(a) Polytope Slice $\mathcal{P}(\kappa)$ (UMi)", loc="left")
 style_axes(ax1)
-ax1.legend(loc="upper right", fontsize=8.8)
 
 # Panel (b): 5-Seed Safe-PPO vs Polytope-Verified Sum-Rate (Sionna UMi & Synthetic)
 methods = [
@@ -100,7 +99,7 @@ ax2.set_ylim(-0.60, 5.30)
 ax2.set_xlabel(r"Mean private sum-rate (bits/s/Hz)")
 ax2.set_title(r"(b) 5-Seed Safe-PPO vs. Verified Allocation", loc="left")
 style_axes(ax2)
-ax2.legend(loc="upper center", ncol=2, fontsize=8.6)
+place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
 
 export_figure(
     fig, HERE, "fig6",

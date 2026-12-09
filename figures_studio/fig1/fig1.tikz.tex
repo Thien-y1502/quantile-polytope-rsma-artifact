@@ -34,7 +34,7 @@
   darr/.style={->, line width=1.15pt, dashed, rounded corners=3pt},
   lblpill/.style={
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
-    fill=white, inner sep=2.5pt, rounded corners=1.5pt, align=center
+    inner sep=2.5pt, rounded corners=1.5pt, align=center
   },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
@@ -135,14 +135,14 @@
 % Strict orthogonal --| Accept/Reject branches with wide horizontal clearance (2.75cm gutter!)
 \coordinate (verTop) at ($(ver.east) + (0, 0.30cm)$);
 \coordinate (verBot) at ($(ver.east) + (0, -0.30cm)$);
-\coordinate (gateBusX) at ($(ver.east)!0.22!(accept.west)$);
+\coordinate (gateBusX) at ($(ver.east)!0.14!(accept.west)$);
 \draw[oarr, oiGreen]  (verTop) -- (gateBusX |- verTop) |- (accept.west);
-\node[lblpill, text=oiGreen, draw=oiGreen!65, line width=0.6pt]
-  at ($(gateBusX |- accept.west)!0.50!(accept.west) + (0, 0.42cm)$) {Valid ($\varepsilon_{\max} \le 10^{-9}$)};
+\node[lblpill, text=oiGreen, draw=oiGreen!65, line width=0.6pt, font=\rmfamily\fontsize{8.3}{9.5}\selectfont]
+  at ($(gateBusX |- accept.west)!0.50!(accept.west) + (0, 0.45cm)$) {Valid\\($\varepsilon_{\max} \le 10^{-9}$)};
 
 \draw[oarr, oiOrange] (verBot) -- (gateBusX |- verBot) |- (fallback.west);
-\node[lblpill, text=oiOrange, draw=oiOrange!65, line width=0.6pt]
-  at ($(gateBusX |- fallback.west)!0.50!(fallback.west) + (0, -0.42cm)$) {Reject ($\varepsilon_{\max} > 10^{-9}$)};
+\node[lblpill, text=oiOrange, draw=oiOrange!65, line width=0.6pt, font=\rmfamily\fontsize{8.3}{9.5}\selectfont]
+  at ($(gateBusX |- fallback.west)!0.50!(fallback.west) + (0, -0.48cm)$) {Reject\\($\varepsilon_{\max} > 10^{-9}$)};
 
 % Queue update & certification boundary footer spanning exact width warm.west .. accept.east
 \path let \p1=(warm.west), \p2=(accept.east), \n1={\x2-\x1-13pt} in
@@ -172,8 +172,8 @@
 \coordinate (polyDropX) at ($(poly.south) + (-1.0cm, 0)$);
 \draw[darr, oiBlue, line width=1.25pt]
   (polyDropX |- poly.south) -- (polyDropX |- midLayerY) -| (ver.north);
-\node[lblpill, text=oiBlue, draw=oiBlue!75, line width=0.7pt]
-  at ($(polyDropX |- midLayerY)!0.50!(ver.north |- midLayerY)$) {Frozen $(A(\kappa),\, b(\kappa))$ constraints};
+\node[lblpill, text=oiBlue, anchor=south]
+  at ($(polyDropX |- midLayerY)!0.50!(ver.north |- midLayerY) + (0, 2.5pt)$) {Frozen $(A(\kappa),\, b(\kappa))$ constraints};
 
 \end{tikzpicture}
 \end{document}

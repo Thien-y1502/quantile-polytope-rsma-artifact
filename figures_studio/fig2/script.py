@@ -14,7 +14,7 @@ STUDIO_V2 = ROOT.parent / "_SHARED_Q1_STUDIO_V2"
 if STUDIO_V2.exists() and str(STUDIO_V2) not in sys.path:
     sys.path.insert(0, str(STUDIO_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure  # noqa: E402
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure  # noqa: E402
 
 apply_style(preset="ieee_journal", base_font=10.0, title_font=10.4, tick_font=9.5, legend_font=9.0)
 
@@ -22,7 +22,7 @@ df = pd.read_csv(HERE / "plot_data.csv")
 da = df[df.panel == "A_rate_threshold"]
 db = df[df.panel == "B_margin_sensitivity"]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 2.95), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.55), constrained_layout=True)
 
 # Panel (a): Certificate threshold vs service rate target
 ax1.plot(da.x, da.y1, color=OI["blue"], lw=2.0, ls="-", label=r"Private rate $r = \log_2(1 + \tau)$")
@@ -56,7 +56,6 @@ ax1.set_xlabel(r"Private SINR threshold $\tau$")
 ax1.set_ylabel(r"Private rate (bits/s/Hz)")
 ax1.set_title(r"(a) Certificate Threshold vs. Rate Target", loc="left")
 style_axes(ax1)
-ax1.legend(loc="lower right", fontsize=8.8)
 
 # Panel (b): Polytope feasibility margin M(kappa) and vertex requirement F(kappa)
 ax2.plot(db.x, db.y1, color=OI["blue"], lw=2.0, ls="-", label=r"Min vertex sum $F(\kappa)$")
@@ -84,7 +83,7 @@ ax2.set_xlabel(r"Symmetric lower-gain bound $\kappa_1 = \kappa_2$")
 ax2.set_ylabel(r"Normalized power (units of $P$)")
 ax2.set_title(r"(b) Polytope Margin & Vertex Requirement", loc="left")
 style_axes(ax2)
-ax2.legend(loc="upper right", fontsize=8.5)
+place_top_legend(fig, ncol=4, y=1.01, fontsize=8.8)
 
 export_figure(
     fig, HERE, "fig2",

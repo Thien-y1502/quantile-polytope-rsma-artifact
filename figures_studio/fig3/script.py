@@ -14,7 +14,7 @@ STUDIO_V2 = ROOT.parent / "_SHARED_Q1_STUDIO_V2"
 if STUDIO_V2.exists() and str(STUDIO_V2) not in sys.path:
     sys.path.insert(0, str(STUDIO_V2))
 
-from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, export_figure  # noqa: E402
+from q1_figure_kit import OI, apply_style, style_axes, ortho_callout, place_top_legend, export_figure  # noqa: E402
 
 apply_style(preset="ieee_journal", base_font=10.0, title_font=10.4, tick_font=9.5, legend_font=9.0)
 
@@ -23,7 +23,7 @@ reg_order = ["nominal", "shift", "traffic_burst", "combined"]
 reg_labels = ["Nominal", "Channel\nshift", "Traffic\nburst", "Combined"]
 x = np.arange(4)
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.05), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.16, 3.55), constrained_layout=True)
 
 # Panel (a): Synthetic 80 episodes
 ds = df[df.stage == "synthetic_80ep"]
@@ -53,7 +53,6 @@ ax1.set_ylim(-0.025, 0.39)
 ax1.set_ylabel("Mean user-slot outage fraction")
 ax1.set_title("(a) Synthetic Stage (80 Episodes)", loc="left")
 style_axes(ax1)
-ax1.legend(loc="upper left", fontsize=8.8)
 
 # Panel (b): Sionna UMi 16 episodes
 du = df[df.stage == "sionna_umi_16ep"]
@@ -84,7 +83,7 @@ ax2.set_ylim(-0.020, 0.295)
 ax2.set_ylabel("Mean user-slot outage fraction")
 ax2.set_title("(b) Sionna UMi Stage (16 Episodes)", loc="left")
 style_axes(ax2)
-ax2.legend(loc="upper left", fontsize=8.5)
+place_top_legend(fig, ncol=3, y=1.01, fontsize=8.8)
 
 export_figure(
     fig, HERE, "fig3",
