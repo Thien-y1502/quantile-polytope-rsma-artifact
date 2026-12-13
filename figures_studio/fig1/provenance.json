@@ -1,22 +1,23 @@
 {
   "stem": "fig1",
-  "renderer": "LaTeX_TikZ_Standalone_Tectonic_0.17.0",
+  "preset": "ieee_journal",
   "style_version": "V2_LaTeX_Serif_Ortho",
-  "generated_utc": "2026-12-09T05:40:47.715342+00:00",
-  "dpi_png": 600,
-  "source_tex": "fig1.tikz.tex",
+  "generated_utc": "2026-12-13T16:04:16.152191+00:00",
+  "dpi_png": 300,
   "outputs": {
     "pdf": {
       "file": "fig1.pdf",
-      "sha256": "00ad5e6d516cba49d70639de0e307ee4e5d3c3ad226182a71c4bb8bba36fa16e"
-    },
-    "png": {
-      "file": "fig1.png",
-      "sha256": "971215515742b3de7833cf8553f047b3d454479b121d8d4b84adf8f924e3f6c4"
+      "sha256": "f56c992fc29f8532141cc1f0c12034607911ae09fd12449e59d791e580c39e7a"
     },
     "svg": {
       "file": "fig1.svg",
-      "sha256": "af3fe03a07ca78936f3e54ed8eca8c3d8886507a26b3c5d11f6cbc1622b31a74"
+      "sha256": "f248818682c4538b1612d4809dd5fbb079e54cdd864034d1e001b644f24086c8"
+    },
+    "png": {
+      "file": "fig1.png",
+      "sha256": "945b5be5e7a64ac58ddcfaacda64037597286e777829fa85599b691e1a30f2e4"
     }
-  }
+  },
+  "source_csvs": [],
+  "notes": "V5 Collision-free graphic-rich fig1 (PrMed >= 8.2 pt, Pr25 >= 7.8 pt) with wide routing corridors, crisp fallback/return shafts, padded bridge badge, and lifted polytope markers."
 }
