@@ -1,0 +1,155 @@
+{
+  "paper": "20_Quantile-Polytope_Verification_Two-User_RSMA",
+  "status": "PASS",
+  "runtime_seconds": 2.214,
+  "umi_kappa": [
+    0.9099823706742665,
+    0.9021182061156269
+  ],
+  "scipy_linprog_21pt_parity_err": 0.0,
+  "cpu_sklearn_companion_on_sionna_umi_16ep": {
+    "verified_warm_start": {
+      "outage_rate": 0.0,
+      "sum_rate": 0.9928324204384356,
+      "certificate_violation": 0.0,
+      "power_violation": 0.0,
+      "fallback_rate": 0.0,
+      "mean_lp_calls": 1.0,
+      "mean_queue": 0.0,
+      "mean_action": [
+        0.14187068658383317,
+        0.42906465670808275,
+        0.42906465670808275
+      ]
+    },
+    "sklearn_mlp_ws_gated": {
+      "outage_rate": 0.0,
+      "sum_rate": 0.992117423987815,
+      "certificate_violation": 0.0,
+      "power_violation": 0.0,
+      "fallback_rate": 0.0,
+      "mean_lp_calls": 1.0,
+      "mean_queue": 0.0,
+      "mean_action": [
+        0.141264515822449,
+        0.42742154590539344,
+        0.429933180658055
+      ]
+    },
+    "sklearn_hgbr_ws_gated": {
+      "outage_rate": 0.0,
+      "sum_rate": 0.992832516472473,
+      "certificate_violation": 0.0,
+      "power_violation": 0.0,
+      "fallback_rate": 0.0,
+      "mean_lp_calls": 1.0,
+      "mean_queue": 0.0,
+      "mean_action": [
+        0.14187068658383317,
+        0.4290846412588059,
+        0.42904467215736053
+      ]
+    },
+    "sklearn_tp_unverified": {
+      "outage_rate": 0.20963541666666669,
+      "sum_rate": 0.9292806961962476,
+      "certificate_violation": 1.0,
+      "power_violation": 0.0,
+      "fallback_rate": 0.0,
+      "mean_lp_calls": 1.0,
+      "mean_queue": 0.17320188364440361,
+      "mean_action": [
+        0.0048267380870600125,
+        0.4959673092181387,
+        0.4947052292024864
+      ]
+    },
+    "sklearn_tp_gated": {
+      "outage_rate": 0.06927083333333334,
+      "sum_rate": 0.9653232768253466,
+      "certificate_violation": 0.0,
+      "power_violation": 0.0,
+      "fallback_rate": 1.0,
+      "mean_lp_calls": 22.0,
+      "mean_queue": 0.0003020563813153016,
+      "mean_action": [
+        0.1318706865838341,
+        0.6761510698951806,
+        0.1919782435209883
+      ]
+    },
+    "euclidean_proj_tp": {
+      "outage_rate": 0.0,
+      "sum_rate": 1.0034365201035023,
+      "certificate_violation": 0.0,
+      "power_violation": 0.0,
+      "fallback_rate": 0.0,
+      "mean_lp_calls": 1.0,
+      "mean_queue": 0.0,
+      "mean_action": [
+        0.13187069658383416,
+        0.4340646517080839,
+        0.4340646517080839
+      ]
+    }
+  },
+  "archived_tables_verified": {
+    "synthetic_80ep_outage": {
+      "verified_learned": 0.0,
+      "exact_robust_dpp": 0.012838541666666644,
+      "nonrobust_dpp": 0.19841145833333332
+    },
+    "umi_16ep_outage": {
+      "verified_learned": 0.0,
+      "exact_robust_dpp": 0.08072916666666666,
+      "ppo_raw": 0.0,
+      "ppo_verified": 0.08072916666666666
+    },
+    "umi_paired_diff_mean": 0.08072916666666666,
+    "umi_paired_boot_ci95": [
+      0.03489583333333332,
+      0.13021484374999942
+    ],
+    "safe_ppo_umi": {
+      "ppo_raw": {
+        "outage": 0.0,
+        "sum_rate": 1.8929507648462398,
+        "cert_viol": 1.0,
+        "fallback": 0.0
+      },
+      "ppo_simplex": {
+        "outage": 0.0,
+        "sum_rate": 1.1409744527394674,
+        "cert_viol": 1.0,
+        "fallback": 0.0
+      },
+      "ppo_lagrangian": {
+        "outage": 0.0,
+        "sum_rate": 1.141007031117558,
+        "cert_viol": 1.0,
+        "fallback": 0.0
+      },
+      "ppo_lagrangian_verified": {
+        "outage": 0.06927083333333334,
+        "sum_rate": 0.9653232768253466,
+        "cert_viol": 0.0,
+        "fallback": 1.0
+      },
+      "verified_learned": {
+        "outage": 0.0,
+        "sum_rate": 0.9928324204384356,
+        "cert_viol": 0.0,
+        "fallback": 0.0
+      }
+    },
+    "euclidean_proj_umi": {
+      "outage": 0.0,
+      "sum_rate": 1.003436530249254
+    }
+  },
+  "generated_files": [
+    "sklearn_rsma_polytope_comparison.png",
+    "archived_sionna_umi_verification.png",
+    "cpu_repro_summary.json"
+  ]
+}
