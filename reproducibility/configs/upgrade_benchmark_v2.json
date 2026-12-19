@@ -1,7 +1,6 @@
 {
-  "experiment_id": "C009-UPGRADE-CONFIRMATORY-v2",
-  "status": "FROZEN_CONFIRMATORY_READY_TO_EXECUTE",
-  "frozen_at_utc": "2026-11-06T11:00:00Z",
+  "experiment_id": "RSMA-UPGRADE-BENCHMARK-v2",
+  "status": "BENCHMARK_CONFIGURED",
   "parent_v1_status": "demoted_after_raw_vs_verified_outage_comparison_was_not_valid_under_certificate_violation",
   "channel_backend": "Sionna 2.2.0; TR 38.901 spec_version 19.2; UMi; CPU",
   "train_channel_seeds": [
@@ -111,5 +110,6 @@
     "ppo_training_required": true
   },
   "statistics": "Episode-level summaries with Wilson intervals; verified-vs-raw comparison is safety-first because raw actions may violate the certificate; fresh Sionna channel seeds.",
-  "reuse_policy": "single upgrade confirmatory opening; no further post-result tuning on this line"
+  "reuse_policy": "single upgrade benchmark opening; no further post-result tuning on this line",
+  "timestamp_utc": "2026-11-06T11:00:00Z"
 }

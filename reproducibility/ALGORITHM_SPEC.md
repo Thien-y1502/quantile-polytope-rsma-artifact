@@ -1,6 +1,6 @@
 # Algorithm specification (no implementation authorized)
 
-Status: `UPGRADE_CONFIRMATORY_V2_EXECUTED; SIONNA_SCOPE_PASS; PHYSICAL_DATA_PENDING`.
+Status: `UPGRADE_BENCHMARK_V2_EXECUTED; SIONNA_SCOPE_PASS; PHYSICAL_DATA_PENDING`.
 
 1. Update rolling FNM/SIC uncertainty set and run shift detector using past-only channel blocks.
 2. Build conservative FNM lower quantiles and the exact RSMA safe-action polytope.

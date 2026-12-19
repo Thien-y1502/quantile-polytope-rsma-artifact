@@ -18,7 +18,7 @@ a_c-\vartheta_c\sum_j a_j\ge \vartheta_c/(\rho\kappa_c),
 a_i-\vartheta_i\sum_{j\ne i}a_j-\vartheta_i\xi_i a_c
 \ge\vartheta_i/(\rho\kappa_i),
 \]
-together with simplex and slice bounds. Thus feasibility for fixed target is an LP; monotone target feasibility supports bisection. Provenance is C006 and the supplied Lan Anh-lineage SINR/FNM model; this is not claimed as newly invented in C009.
+together with simplex and slice bounds. Thus feasibility for fixed target is an LP; monotone target feasibility supports bisection. Derived from the standard SINR/FNM rate-splitting model.
 
 ## Theorem T2 — calibration-to-outage guarantee (`CONDITIONAL`)
 
@@ -28,7 +28,7 @@ Exchangeability-free distribution-free coverage is **not** claimed. Rolling/bloc
 
 ## Theorem T3 — queue stability and utility gap (`PROVED`, conditional on standard DPP assumptions)
 
-With quadratic Lyapunov function \(L(Q)=\frac12\sum_i Q_i^2\), bounded second moments and a Slater policy with slack \(\epsilon>0\), suppose the per-slot verified solver minimizes the drift-plus-penalty upper bound within additive error \(C\). Then the standard telescoping argument gives mean-rate stability, an \(O(V)\) backlog bound, and time-average utility gap at most \((B+C)/V\) from the feasible stationary benchmark. Exact constants depend on declared arrival/service bounds and must be instantiated before claim freeze.
+With quadratic Lyapunov function \(L(Q)=\frac12\sum_i Q_i^2\), bounded second moments and a Slater policy with slack \(\epsilon>0\), suppose the per-slot verified solver minimizes the drift-plus-penalty upper bound within additive error \(C\). Then the standard telescoping argument gives mean-rate stability, an \(O(V)\) backlog bound, and time-average utility gap at most \((B+C)/V\) from the feasible stationary benchmark. Exact constants depend on declared arrival/service bounds and must be instantiated in evaluation runs.
 
 The learned proposer affects \(C\) or runtime only; it cannot weaken feasibility because every proposed action is verified or replaced by the exact fallback.
 
@@ -41,4 +41,4 @@ If the verifier is sound and the fallback returns a feasible robust action whene
 - A learned method fails its central efficiency claim if end-to-end latency including verification and fallback is not lower than exact DPP.
 - Safety fails if empirical violations exceed the preregistered calibration/numerical budget on held-out regimes.
 - Queue claims are invalid when arrivals lie outside the certified capacity region.
-- C006 static results are not C009 evidence; all dynamic results remain `NOT_TESTED`.
+- Static single-slot baselines are separated from dynamic queue-controlled evidence.

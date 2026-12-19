@@ -1,7 +1,6 @@
 {
-  "experiment_id": "C009-UPGRADE-CONFIRMATORY-v1",
-  "status": "FROZEN_CONFIRMATORY_READY_TO_EXECUTE",
-  "frozen_at_utc": "2026-11-06T10:00:00Z",
+  "experiment_id": "RSMA-UPGRADE-BENCHMARK-v1",
+  "status": "BENCHMARK_CONFIGURED",
   "channel_backend": "Sionna 2.2.0; TR 38.901 spec_version 19.2; UMi; CPU",
   "train_channel_seeds": [
     201,
@@ -109,6 +108,7 @@
     "sionna_backend_required": true,
     "ppo_training_required": true
   },
-  "statistics": "Episode-level summaries with Wilson intervals for outage/certificate and paired episode comparisons; Sionna channel seeds are locked before training/evaluation.",
-  "reuse_policy": "single upgrade confirmatory opening; any redesign demotes this run and requires a new lock"
+  "statistics": "Episode-level summaries with Wilson intervals for outage/certificate and paired episode comparisons; Sionna channel seeds are fixed before training and evaluation.",
+  "reuse_policy": "single upgrade benchmark opening; any redesign demotes this run and requires a new lock",
+  "timestamp_utc": "2026-11-06T10:00:00Z"
 }

@@ -1,8 +1,8 @@
 """Slot 4 Safe-PPO Baselines vs Quantile-Polytope Verifier for 01_J46_Quantile_Polytope_RSMA.
 
 Evaluates on BOTH:
-  1. Frozen Synthetic 80-episode benchmark (confirmatory_v1.json, horizon=240)
-  2. Frozen Sionna TR 38.901 UMi 16-episode benchmark (upgrade_confirmatory_v2.json, horizon=120)
+  1. Frozen Synthetic 80-episode benchmark (benchmark_v1.json, horizon=240)
+  2. Frozen Sionna TR 38.901 UMi 16-episode benchmark (upgrade_benchmark_v2.json, horizon=120)
 
 Compares across 5 matched training seeds ([0, 1, 2, 3, 4]) + locked seed 20261118:
   - ppo_raw              : unconstrained [0,1]^3 PPO (violates total power <= 1.0)
@@ -342,7 +342,7 @@ def main() -> None:
     sys_cfg = System()
 
     # 1. Load Synthetic 80-episode config & calibration
-    syn_cfg = json.loads((ROOT / "reproducibility" / "configs" / "confirmatory_v1.json").read_text(encoding="utf-8"))
+    syn_cfg = json.loads((ROOT / "reproducibility" / "configs" / "benchmark_v1.json").read_text(encoding="utf-8"))
     cal_rng = np.random.default_rng(int(syn_cfg["calibration_seed"]))
     cal_samples = np.array([1.15, 1.05]) * np.exp(cal_rng.normal(0.0, 0.025, size=(int(syn_cfg["calibration_n"]), 2)))
     syn_kappa = calibrate_lower_gain(cal_samples, quantile=float(syn_cfg["quantile"]), margin=float(syn_cfg["margin"])).lower_gain

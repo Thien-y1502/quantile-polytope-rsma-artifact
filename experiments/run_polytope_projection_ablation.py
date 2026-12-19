@@ -16,7 +16,7 @@ from scipy.optimize import minimize
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXP_DIR = ROOT / "experiments"
 RES_DIR = EXP_DIR / "results"
-CONF_PATH = ROOT / "reproducibility" / "configs" / "confirmatory_v1.json"
+CONF_PATH = ROOT / "reproducibility" / "configs" / "benchmark_v1.json"
 NPZ_PATH = EXP_DIR / "cache" / "sionna_umi_channels.npz"
 REPORT_PATH = RES_DIR / "safe_ppo_report.json"
 

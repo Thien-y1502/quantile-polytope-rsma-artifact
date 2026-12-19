@@ -40,7 +40,7 @@ n23dcat028@student.ptithcm.edu.vn}}
 \maketitle
 
 \begin{abstract}
-Adaptive radio resource allocation faces a structural tension: a policy can attain high instantaneous rate while violating the joint constraints required to authorize transmission. Channel and traffic distribution shifts further separate empirical lower-tail gain estimates from realized service rates. This study formulates and evaluates a two-layer decision interface for normalized two-user rate-splitting multiple access (RSMA) power allocation. A pre-evaluation layer calibrates lower-tail gains into an affine feasible polytope spanning common and private streams. Before execution, a runtime verification gate tests candidate power vectors and invokes a reduced-grid fallback upon rejection. Six formal results separate nonempty-set diagnostics, conditional rate transfer, executed-action admissibility, target-grid invariance, polytope nesting, and conditional Lyapunov drift. Controlled evaluations cover 80 synthetic episodes (57,600 method--slot records) and 16 Sionna TR 38.901 urban-microcell (UMi) episodes (7,680 records). Across both stages, a deterministic warm start attains zero certificate violations and zero user--slot outages. In contrast, feasible reduced-grid references incur 0.01284 and 0.08073 outage (UMi paired bootstrap 95\% confidence interval $[0.03490, 0.13047]$). A matched five-seed GPU ablation compares unconstrained, simplex-projected, and Lagrangian Safe-PPO baselines across both stages. Enforcing only the total power budget allows simplex and Lagrangian Safe-PPO to achieve zero power violations and zero outages. Those policies also reach higher private sum-rates (1.1410 UMi; 1.2261--1.2262 synthetic) than the verified warm start (0.9928; 1.0864) by pushing common-stream power toward zero. Consequently, all Safe-PPO policies violate the joint RSMA polytope on 100\% of slots. Enabling the verification gate eliminates certificate violations through 100\% fallback substitution (0.06927 UMi; 0.07427 synthetic outage), isolating formal common-plus-private admissibility as the verifier's distinct operational role.
+Adaptive radio resource allocation faces a structural tension: a policy can attain high instantaneous rate while violating the joint constraints required to authorize transmission. Channel and traffic distribution shifts further separate empirical lower-tail gain estimates from realized service rates. This study formulates and evaluates a two-layer decision interface for normalized two-user rate-splitting multiple access (RSMA) power allocation. A pre-evaluation layer calibrates lower-tail gains into an affine feasible polytope spanning common and private streams. Before execution, a runtime verification gate tests candidate power vectors and invokes a reduced-grid fallback upon rejection. Six formal results separate nonempty-set diagnostics, conditional rate transfer, executed-action admissibility, target-grid invariance, polytope nesting, and conditional Lyapunov drift. Controlled evaluations cover 80 synthetic episodes with 57,600 method--slot records and 16 Sionna TR 38.901 urban-microcell, or UMi, episodes with 7,680 records. Across both stages, a deterministic warm start attains zero certificate violations and zero user--slot outages. In contrast, feasible reduced-grid references incur 0.01284 and 0.08073 outage (UMi paired bootstrap 95\% confidence interval $[0.03490, 0.13047]$). A matched five-seed GPU ablation compares unconstrained, simplex-projected, and Lagrangian Safe-PPO baselines across both stages. Enforcing only the total power budget allows simplex and Lagrangian Safe-PPO to achieve zero power violations and zero outages. Those policies also reach higher private sum-rates of 1.1410 on UMi and 1.2261--1.2262 synthetic than the verified warm start at 0.9928 on UMi and 1.0864 synthetic by pushing common-stream power toward zero. Thus, all Safe-PPO policies violate the joint RSMA polytope on 100\% of slots. Enabling the verification gate eliminates certificate violations through 100\% fallback substitution (0.06927 UMi, 0.07427 synthetic outage), isolating formal common-plus-private admissibility as the verifier's distinct operational role.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -55,9 +55,9 @@ Rate-splitting multiple access (RSMA) uses common and private messages to manage
 
 Two distinct failure modes motivate separating admissibility from realized rate performance. First, an unverified policy can achieve low empirical outage solely by selecting power vectors outside the authorized budget, invalidating comparisons against constrained baselines. Second, passing a surrogate signal-to-interference-plus-noise ratio (SINR) certificate does not establish a distinct service-rate target. That gap arises when the certificate threshold lies below the rate-equivalent threshold or when realized channel gains fall beneath the calibrated lower bound. Treating both discrepancies as explicit analytical objects keeps numerical feasibility separate from physical-layer reliability guarantees.
 
-The proposed architecture enforces a clean two-layer separation. At the calibration layer, empirical lower-tail gain estimates minus a fixed margin define conservative channel coefficients that parameterize four affine inequalities over a three-component normalized power vector. At the runtime execution layer, a deterministic queue-dependent warm start or a learned proximal policy optimization (PPO) policy proposes a candidate action, which an exact residual verifier checks before execution. Rejected proposals fall back to a reduced linear reference with an explicit empty-polytope guard. Two controlled simulation stages test this interface across nominal, channel-shift, traffic-burst, and combined regimes. The first is an 80-episode synthetic lognormal stage (57,600 method--slot records), and the second is a 16-episode stage driven by Sionna 2.2.0 TR 38.901 urban-microcell (UMi) traces (7,680 method--slot records).
+The proposed architecture enforces a clean two-layer separation. At the calibration layer, empirical lower-tail gain estimates minus a fixed margin define conservative channel coefficients that parameterize four affine inequalities over a three-component normalized power vector. At the runtime execution layer, a deterministic queue-dependent warm start or a learned proximal policy optimization (PPO) policy proposes a candidate action, which an exact residual verifier checks before execution. Rejected proposals fall back to a reduced linear reference with an explicit empty-polytope guard. Two controlled simulation stages test this interface across nominal, channel-shift, traffic-burst, and combined regimes. The first is an 80-episode synthetic lognormal stage with 57,600 method--slot records. The second is a 16-episode stage driven by Sionna 2.2.0 TR 38.901 urban-microcell, or UMi, traces with 7,680 method--slot records.
 
-Three linked contributions follow from this framework. Section~\ref{sec:theory} develops a two-layer mathematical formulation and six formal results (Propositions~\ref{prop:nonempty}--\ref{prop:verification} and Theorems~\ref{thm:outage}--\ref{thm:dpp}, together with Lemma~\ref{lem:grid}). These results establish nonempty-set diagnostics, conditional rate transfer, executed-action admissibility, target-grid invariance, polytope nesting, and conditional Lyapunov bounds. Next, two-stage empirical evaluations (Tables~\ref{tab:synthetic}--\ref{tab:umi_metrics} and Figures~\ref{fig:outage}--\ref{fig:resources}) confirm zero certificate violations and zero UMi outages for the verified warm start. A matched five-seed GPU Safe-PPO ablation (Table~\ref{tab:safeppo} and Figure~\ref{fig:safeppo}) then contrasts power-only constraints against joint polytope gating. Simplex and Lagrangian Safe-PPO achieve higher private sum-rate (1.1410 UMi; 1.2262 synthetic) at zero outage only by shrinking common power toward zero, which produces 100\% quantile-polytope violation. Finally, an algebraic critical-gain and rate-threshold diagnosis (Section~\ref{sec:boundaries} and Table~\ref{tab:boundaries}) explains the observed empirical mechanisms. The analysis shows why balanced private-power slack drives the warm-start outage advantage over reduced-grid vertices, and why runtime gating enforces joint common-and-private admissibility rather than raw private sum-rate maximization. That diagnosis also clarifies why counted solver calls (1 versus 21) do not imply a generalized wall-clock speedup.
+Three linked contributions follow from this framework. Section~\ref{sec:theory} develops a two-layer mathematical formulation and six formal results (Propositions~\ref{prop:nonempty}--\ref{prop:verification} and Theorems~\ref{thm:outage}--\ref{thm:dpp}, together with Lemma~\ref{lem:grid}). These results establish nonempty-set diagnostics, conditional rate transfer, executed-action admissibility, target-grid invariance, polytope nesting, and conditional Lyapunov bounds. Next, two-stage empirical evaluations (Tables~\ref{tab:synthetic}--\ref{tab:umi_metrics} and Figures~\ref{fig:outage}--\ref{fig:resources}) confirm zero certificate violations and zero UMi outages for the verified warm start. A matched five-seed GPU Safe-PPO ablation (Table~\ref{tab:safeppo} and Figure~\ref{fig:safeppo}) then contrasts power-only constraints against joint polytope gating. Simplex and Lagrangian Safe-PPO achieve higher private sum-rate (1.1410 UMi and 1.2262 synthetic) at zero outage only by shrinking common power toward zero, which produces 100\% quantile-polytope violation. Finally, an algebraic critical-gain and rate-threshold diagnosis (Section~\ref{sec:boundaries} and Table~\ref{tab:boundaries}) explains the observed empirical mechanisms. The analysis shows why balanced private-power slack drives the warm-start outage advantage over reduced-grid vertices. The diagnosis also clarifies why runtime gating enforces joint common-and-private admissibility rather than raw private sum-rate maximization. That diagnosis also clarifies why counted solver calls (1 versus 21) do not imply a generalized wall-clock speedup.
 
 \section{Related Work and Positioning}\label{sec:related}
 
@@ -69,7 +69,7 @@ Handling distribution shift and safety constraints in wireless control has attra
 
 Queue stability and algorithmic smoothness provide complementary perspectives. Stochastic Lyapunov drift-plus-penalty control underpins queue-aware NOMA--MEC offloading \cite{yin26} and two-timescale 6G allocation \cite{twotimescale26}, building on foundational stochastic network optimization \cite{neely10}. From an algorithmic perspective, smoothing-stability studies in online resource policies show that per-step decision stability and worst-case competitiveness obey distinct operational bounds \cite{tuan25paging}. In parallel, metaheuristic hybrid optimization illustrates how constrained search heuristics behave across structured decision spaces \cite{tuan26ijocta}. Recent studies along this methodological boundary also examine slot-level hysteresis in smoothing-aware cache admission \cite{slotguard26} and support-adaptive perturbed summary exchange under heterogeneous models \cite{fedpuc26}. Controlled failure-boundary analysis further shows how mismatched structural priors affect operator learning \cite{waveprior26}. Together, these studies motivate an explicit separation between pre-calibrated constraint boundaries and learned proposal generators.
 
-The comparison in Table~\ref{tab:literature} positions representative 2025--2026 primary studies relative to the present two-user verification interface. No numerical dominance over full multi-agent, federated, or digital-twin RAN architectures is claimed; the distinction lies in exposing exact per-slot certificate residuals and fallback behavior.
+The comparison in Table~\ref{tab:literature} positions representative 2025--2026 primary studies relative to the present two-user verification interface. No numerical dominance over full multi-agent, federated, or digital-twin RAN architectures is claimed. The distinction lies in exposing exact per-slot certificate residuals and fallback behavior.
 
 \begin{table*}[ht!]
 \caption{Positioning Relative to Representative Wireless Resource Allocation and Safe-Control Studies (No Unevaluated Dominance Implied)}
@@ -80,7 +80,7 @@ The comparison in Table~\ref{tab:literature} positions representative 2025--2026
 Research Direction & Primary Decision / Uncertainty Object & Established Scope & Distinction in Present Study \\
 \midrule
 RSMA slicing \cite{tu26,gupta26} & Multiagent or federated slice association and power & Multi-class 5G/6G simulations with learned DRL policies & Fixed 3-power surrogate isolating exact affine accept/reject semantics \\
-RSMA outage \& fading \cite{vu25,chaudhary26,badarneh24} & Common/private outage laws and FNM distributions & Closed-form fading analysis and bisection optimizers & Empirical lower-tail quantile minus margin; no FNM parameter fit executed \\
+RSMA outage \& fading \cite{vu25,chaudhary26,badarneh24} & Common/private outage laws and FNM distributions & Closed-form fading analysis and bisection optimizers & Empirical lower-tail quantile minus margin, without FNM parameter fitting \\
 Shift-robust learning \cite{robust26,garcia25,ren26} & Distributionally robust or scenario-shifted predictors & Training-time robustness across 3GPP/DeepMIMO traces & Post-inference deterministic gate independent of proposer weights \\
 Safe RAN control \cite{hammar26,rslaq26,xiong25,jia25} & Causal GP safe regions, xApps, or digital-twin shields & Online intervention or multi-timescale QoS orchestration & Closed-form 4-row affine residual check with explicit fallback audit \\
 Queue \& policy stability \cite{yin26,tuan25paging,tuan26ijocta} & Lyapunov drift-plus-penalty and smoothness trade-offs & Heavy-traffic stability or online competitiveness bounds & Light-load fluid queue diagnostics and conditional drift statement \\
@@ -91,19 +91,19 @@ Queue \& policy stability \cite{yin26,tuan25paging,tuan26ijocta} & Lyapunov drif
 \section{System Model and Information Boundary}\label{sec:model}
 
 \subsection{Power Budget, Surrogate Rate, and Fluid Queue}
-Consider a normalized two-user allocation vector \(p=(p_c,p_1,p_2)^\top\in\R_+^3\) representing one common-stream power \(p_c\) and two private-stream powers \(p_1,p_2\), subject to total normalized power cap \(P=1\):
+Consider a normalized two-user allocation vector $p=(p_c,p_1,p_2)^\top\in\R_+^3$ representing one common-stream power $p_c$ and two private-stream powers $p_1,p_2$, subject to total normalized power cap $P=1$:
 \begin{equation}\label{eq:power}
 p_c+p_1+p_2\le P,\qquad p_j\ge 0,\quad j\in\{c,1,2\}.
 \end{equation}
-Let \(g_i(t)>0\) denote the realized effective scalar gain for user \(i\in\{1,2\}\) at slot \(t\). In the executable simulator, private-stream SINR and normalized service rate (bits/s/Hz under unit bandwidth) are defined as
+Let $g_i(t)>0$ denote the realized effective scalar gain for user $i\in\{1,2\}$ at slot $t$. In the executable simulator, private-stream SINR and normalized service rate (bits/s/Hz under unit bandwidth) are defined as
 \begin{align}\label{eq:sinr}
 \gamma_i(p,g_i)&=\frac{g_i p_i}{1+\xi_i p_c},\\
 \label{eq:rate}
 r_i(p,g_i)&=\log_2\bigl(1+\gamma_i(p,g_i)\bigr),
 \end{align}
-where \(\xi_i=0.10\) models fixed common-to-private coupling. The executable code does not evaluate a common-stream decoding rate or multi-antenna beamforming; consequently, RSMA denotes the three-variable power structure and coupling inequalities rather than a full physical-layer transceiver.
+where $\xi_i=0.10$ models fixed common-to-private coupling. The executable code does not evaluate a common-stream decoding rate or multi-antenna beamforming. Therefore, RSMA here denotes the three-variable power structure and coupling inequalities rather than a full physical-layer transceiver.
 
-Two distinct thresholds govern the study. The affine certificate enforces a private SINR coefficient \(\tau_i=0.16\), whereas user--slot outage evaluation in Equation~\eqref{eq:outage} tests whether realized rate falls below \(r_i^\star=0.22\) bits/s/Hz:
+Two distinct thresholds govern the study. The affine certificate enforces a private SINR coefficient $\tau_i=0.16$, whereas user--slot outage evaluation in Equation~\eqref{eq:outage} tests whether realized rate falls below $r_i^\star=0.22$ bits/s/Hz:
 \begin{equation}\label{eq:outage}
 O_i(t)=\one\!\left\{r_i(p_t,g_i(t))<r_i^\star\right\},\quad
 \widehat o=\frac{1}{2T}\sum_{t=0}^{T-1}\sum_{i=1}^2 O_i(t).
@@ -112,19 +112,19 @@ Each user maintains a fluid-work backlog updated by
 \begin{equation}\label{eq:queue}
 Q_i(t+1)=\bigl[Q_i(t)+A_i(t)-r_i(p_t,g_i(t))\bigr]_+,
 \end{equation}
-where \([x]_+=\max\{x,0\}\), arrivals follow \(A_i(t)=0.12 Z_i(t)\) with \(Z_i(t)\sim\mathrm{Poisson}(\lambda_i)\), nominal mean \(\lambda_i=0.18\), and traffic-burst multiplier \(1.35\) during the second half of burst regimes.
+where $[x]_+=\max\{x,0\}$, arrivals follow $A_i(t)=0.12 Z_i(t)$ with $Z_i(t)\sim\mathrm{Poisson}(\lambda_i)$, nominal mean $\lambda_i=0.18$, and traffic-burst multiplier $1.35$ during the second half of burst regimes.
 
 \subsection{Information Boundary and Two-Stage Channel Adapters}
-Let \(\F_{t^-}\) denote the pre-slot information set containing queue backlogs \(Q(t)\) and pre-calibrated gain coefficients \(\kappa=(\kappa_1,\kappa_2)\), while excluding the future evaluation gain \(g_i(t)\). As illustrated in Figure~\ref{fig:flow}, the two-layer architecture separates pre-evaluation calibration from runtime execution. The design also contrasts joint polytope admissibility against power-only simplex projection and private-rate threshold bounds. At the calibration layer, lower-tail gains \(\kappa\) are calibrated and held fixed prior to evaluation. At the runtime layer, the deterministic warm start observes only \((Q(t),\kappa)\). By contrast, the locally trained PPO and Safe-PPO policies additionally observe the current normalized gain \(g_i(t)\) and normalized slot index \(t/T\). Because the observation sets differ, gated PPO evaluations isolate the effect of action verification when the proposal source is fixed rather than forming an information-matched efficiency contest.
+Let $\F_{t^-}$ denote the pre-slot information set containing queue backlogs $Q(t)$ and pre-calibrated gain coefficients $\kappa=(\kappa_1,\kappa_2)$, while excluding the future evaluation gain $g_i(t)$. As illustrated in Figure~\ref{fig:flow}, the two-layer architecture separates pre-evaluation calibration from runtime execution. The design also contrasts joint polytope admissibility against power-only simplex projection and private-rate threshold bounds. At the calibration layer, lower-tail gains $\kappa$ are calibrated and held fixed prior to evaluation. At the runtime layer, the deterministic warm start observes only $(Q(t),\kappa)$. By contrast, the locally trained PPO and Safe-PPO policies additionally observe the current normalized gain $g_i(t)$ and normalized slot index $t/T$. Because the observation sets differ, gated PPO evaluations isolate the effect of action verification when the proposal source is fixed rather than forming an information-matched efficiency contest.
 
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=0.98\textwidth]{fig1.pdf}
-\caption{Decision-level calibration, runtime verification loop, and Sionna UMi outcome contrast. Panel~(a) illustrates offline lower-tail calibration from historical traces $\{g_i^{(j)}\}$ (future gains $g_i(t)$ unseen) and the exact UMi affine feasible polytope $\Pset(\kappa)$ at $p_c=\underline{p}_c$, separating the balanced warm start $\widetilde{p}$ from reduced-grid vertices and infeasible PPO/Safe-PPO proposals ($p_c\to 0$). Panel~(b) traces the three-step runtime verification loop testing each proposal against $\min_j p_j \ge -10^{-9}$ and $\varepsilon_{\max}(p)\le 10^{-9}$, accepting compliant warm starts in one call or invoking the 21-point reduced-grid fallback upon rejection. Panel~(c) summarizes five-seed Sionna UMi outcomes (Table~\ref{tab:safeppo}), contrasting $100\%$ $\Pset(\kappa)$ breaches of PPO and Safe-PPO against $0\%$ breaches and $0.0\%$ user--slot outages of the verified warm start.}
+\caption{Decision-level calibration, runtime verification loop, and Sionna UMi outcome contrast. Panel~(a) shows offline lower-tail calibration from historical traces $\{g_i^{(j)}\}$ (with future gains $g_i(t)$ unseen) and the UMi feasible polytope $\Pset(\kappa)$ at $p_c=\underline{p}_c$. That polytope separates the balanced warm start $\widetilde{p}$ from reduced-grid vertices and infeasible PPO proposals ($p_c\to 0$). Panel~(b) traces the three-step runtime verification loop checking $\min_j p_j \ge -10^{-9}$ and $\varepsilon_{\max}(p)\le 10^{-9}$. Compliant warm starts finish in one call, while rejections trigger the 21-point reduced-grid fallback. Panel~(c) summarizes five-seed Sionna UMi outcomes (Table~\ref{tab:safeppo}), contrasting $100\%$ $\Pset(\kappa)$ breaches of PPO and Safe-PPO against $0\%$ breaches and $0.0\%$ user--slot outages of the verified warm start.}
 \label{fig:flow}
 \end{figure*}
 
-Two distinct simulation stages provide controlled empirical evidence. In the synthetic stage, positive gains are drawn around nominal means \((1.15,1.05)\) with multiplicative lognormal noise \(\exp(\mathcal{N}(0,0.025^2))\). In channel-shift and combined regimes, gains are multiplied by \(0.86\) over the second half-horizon (120 of 240 slots). Exactly 80 independently seeded episodes (20 per regime) yield \(80\times 240\times 3=57{,}600\) method--slot records. In the Sionna UMi stage, an uplink 3.5~GHz TR 38.901 Release 19.2 UMi channel model in Sionna 2.2.0 generates path tensors for two line-of-sight single-antenna users at coordinates \((10,0,1.5)\)~m and \((20,5,1.5)\)~m. These users communicate with a \(2\times 2\) dual-polarized base-station array at \((0,0,10.0)\)~m under 15~kHz subcarrier spacing. Averaging squared channel magnitudes across receive, transmit-antenna, and path axes yields scalar raw gains, normalized by each user's median raw gain. Each trace is then modulated by a seeded AR(1) fade process (\(f_t = 0.96 f_{t-1} + 0.04 \exp(\mathcal{N}(0, 0.12^2))\)) plus the \(0.86\) half-horizon shift. Four training channel seeds (211--214, 60 time steps each) calibrate \(\kappa\) and train the local PPO baseline. The agent receives a 5-dimensional observation \((Q_1,Q_2,g_1,g_2,t/T)\) and outputs a 3-dimensional clipped power action in \([0,1]^3\), trained with a reward combining delivered throughput minus \(0.2\sum p_j\), \(4.0\overline{o}\), and \(0.1\sum Q_i\) over 12,000 timesteps. For evaluation, 16 fresh channel seeds over 120 slots (4 per regime) yield \(16\times 120\times 4=7{,}680\) method--slot records.
+Two distinct simulation stages provide controlled empirical evidence. In the synthetic stage, positive gains are drawn around nominal means $(1.15,1.05)$ with multiplicative lognormal noise $\exp(\mathcal{N}(0,0.025^2))$. In channel-shift and combined regimes, gains are multiplied by $0.86$ over the second half-horizon (120 of 240 slots). Exactly 80 independently seeded episodes (20 per regime) yield $80\times 240\times 3=57{,}600$ method--slot records. In the Sionna UMi stage, an uplink 3.5~GHz TR 38.901 Release 19.2 UMi channel model in Sionna 2.2.0 generates path tensors for two line-of-sight single-antenna users at coordinates $(10,0,1.5)$~m and $(20,5,1.5)$~m. These users communicate with a $2\times 2$ dual-polarized base-station array at $(0,0,10.0)$~m under 15~kHz subcarrier spacing. Averaging squared channel magnitudes across receive, transmit-antenna, and path axes yields scalar raw gains, normalized by each user's median raw gain. Each trace is then modulated by a seeded AR(1) fade process ($f_t = 0.96 f_{t-1} + 0.04 \exp(\mathcal{N}(0, 0.12^2))$) plus the $0.86$ half-horizon shift. Four training channel seeds (211--214, 60 time steps each) calibrate $\kappa$ and train the local PPO baseline. The agent receives a 5-dimensional observation $(Q_1,Q_2,g_1,g_2,t/T)$ and outputs a 3-dimensional clipped power action in $[0,1]^3$. Training runs for 12,000 timesteps using delivered throughput minus $0.2\sum p_j$, $4.0\overline{o}$, and $0.1\sum Q_i$. For evaluation, 16 fresh channel seeds over 120 slots (4 per regime) yield $16\times 120\times 4=7{,}680$ method--slot records.
 
 The mapping in Table~\ref{tab:symbols} aligns all mathematical symbols with system parameters and observation timing, and Table~\ref{tab:protocol} summarizes the fixed evaluation populations and statistical replication units.
 
@@ -136,15 +136,15 @@ The mapping in Table~\ref{tab:symbols} aligns all mathematical symbols with syst
 \toprule
 Symbol & Mathematical Domain & System Role and Fixed Value & Observation Timing \\
 \midrule
-\(p=(p_c,p_1,p_2)^\top\) & \(\R_+^3\), normalized power & Common and private powers; total cap \(P=1.0\) & Decided per slot \(t\) \\
-\(g_i(t)\) & \(\R_{++}\), normalized gain & Effective scalar channel gain for user \(i\in\{1,2\}\) & Realized at \(t\) (hidden from verifier) \\
-\(\kappa=(\kappa_1,\kappa_2)\) & \(\R_{++}^2\), lower-tail gain & \(\max\{\widehat{q}_{0.10,i}-0.08,0.05\}\); Syn \((0.9929,0.9035)\), UMi \((0.9066,0.9066)\) & Fixed pre-evaluation \\
-\(\tau_c,\tau_i,\xi_i\) & Dimensionless constants & Common/private SINR bounds \(\tau_c=0.12,\tau_i=0.16\), coupling \(\xi_i=0.10\) & Fixed system constants \\
-\(r_i^\star,\tau_r\) & Bits/s/Hz; SINR & Target rate \(r_i^\star=0.22\); exact equivalent \(\tau_r=2^{0.22}-1\approx 0.164734\) & Fixed evaluation target \\
-\(Q_i(t),A_i(t)\) & \(\R_+\), fluid work units & Queue state; \(A_i(t)=0.12 Z_i(t)\), \(\lambda=0.18\) (\(\times 1.35\) burst) & \(Q(t)\) observed at \(t^-\) \\
-\(\varepsilon_{\max}(p),\epsilon\) & Normalized residual & \(\max_j (A(\kappa)p-b(\kappa))_j\); acceptance tolerance \(\epsilon=10^{-9}\) & Checked before execution \\
-\(J_z(p;Q),V\) & Linear reference cost & \(V p_c - \sum_i(Q_i+z)p_i\), \(V=0.04\), \(z\in\{0,0.05,\dots,1\}\) (21 grid pts) & Evaluated on fallback / ref. \\
-\(g_{i,\mathrm{crit}}(p)\) & \(\R_{++}\), critical gain & \(\tau_r(1+\xi_i p_c)/p_i\) needed for \(r_i(p,g_i)\ge 0.22\) & Post-hoc diagnostic \\
+$p=(p_c,p_1,p_2)^\top$ & $\R_+^3$, normalized power & Common and private powers under cap $P=1.0$ & Decided per slot $t$ \\
+$g_i(t)$ & $\R_{++}$, normalized gain & Effective scalar channel gain for user $i\in\{1,2\}$ & Realized at $t$ (hidden from verifier) \\
+$\kappa=(\kappa_1,\kappa_2)$ & $\R_{++}^2$, lower-tail gain & $\max\{\widehat{q}_{0.10,i}-0.08,0.05\}$ for Syn $(0.9929,0.9035)$ and UMi $(0.9066,0.9066)$ & Fixed pre-evaluation \\
+$\tau_c,\tau_i,\xi_i$ & Dimensionless constants & Common/private SINR bounds $\tau_c=0.12,\tau_i=0.16$, coupling $\xi_i=0.10$ & Fixed system constants \\
+$r_i^\star,\tau_r$ & Bits/s/Hz and SINR & Target rate $r_i^\star=0.22$ with equivalent $\tau_r=2^{0.22}-1\approx 0.164734$ & Fixed evaluation target \\
+$Q_i(t),A_i(t)$ & $\R_+$, fluid work units & Queue state with $A_i(t)=0.12 Z_i(t)$, $\lambda=0.18$ ($\times 1.35$ burst) & $Q(t)$ observed at $t^-$ \\
+$\varepsilon_{\max}(p),\epsilon$ & Normalized residual & $\max_j (A(\kappa)p-b(\kappa))_j$ with tolerance $\epsilon=10^{-9}$ & Checked before execution \\
+$J_z(p;Q),V$ & Linear reference cost & $V p_c - \sum_i(Q_i+z)p_i$, $V=0.04$, $z\in\{0,0.05,\dots,1\}$ (21 pts) & Evaluated on fallback / ref. \\
+$g_{i,\mathrm{crit}}(p)$ & $\R_{++}$, critical gain & $\tau_r(1+\xi_i p_c)/p_i$ needed for $r_i(p,g_i)\ge 0.22$ & Post-hoc diagnostic \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -159,11 +159,11 @@ Attribute & Fixed Specification \\
 \midrule
 Synthetic stage & 80 episodes, 240 slots/ep, 3 methods (57,600 method--slot rows) \\
 UMi-derived stage & 16 episodes, 120 slots/ep, 4 methods (7,680 method--slot rows) \\
-Regime balance & 20/regime (synthetic); 4/regime (UMi) across 4 regimes \\
-Synthetic channel & Lognormal around \((1.15,1.05)\); late \(0.86\) shift \\
-UMi channel & Sionna 2.2.0 TR 38.901 (3.5~GHz), median-norm + AR(1) 0.96 + \(0.86\) shift \\
+Regime balance & 20/regime (synthetic) and 4/regime (UMi) across 4 regimes \\
+Synthetic channel & Lognormal around $(1.15,1.05)$ with late $0.86$ shift \\
+UMi channel & Sionna 2.2.0 TR 38.901 (3.5~GHz), median-norm + AR(1) 0.96 + $0.86$ shift \\
 Replication unit & Independently seeded episode (paired across methods) \\
-Primary outcomes & User--slot outage \(\widehat{o}\), certificate violation, fallback rate \\
+Primary outcomes & User--slot outage $\widehat{o}$, certificate violation, fallback rate \\
 Secondary outcomes & Mean/p99 queue, normalized power, counted solver calls \\
 \bottomrule
 \end{tabular}
@@ -172,12 +172,12 @@ Secondary outcomes & Mean/p99 queue, normalized power, counted solver calls \\
 \section{Quantile Polytope and Theoretical Analysis}\label{sec:theory}
 
 \subsection{Lower-Tail Calibration and Affine Polytope}
-Given \(n\) historical channel pairs \(\{g^{(j)}\}_{j=1}^n\) from completed calibration blocks, the executed lower-tail coefficient for user \(i\in\{1,2\}\) with \(\alpha=0.10\) and margin \(m=0.08\) is
+Given $n$ historical channel pairs $\{g^{(j)}\}_{j=1}^n$ from completed calibration blocks, the executed lower-tail coefficient for user $i\in\{1,2\}$ with $\alpha=0.10$ and margin $m=0.08$ is
 \begin{align}\label{eq:kappa}
 \widehat{q}_{\alpha,i}&=\operatorname{Quantile}_{\alpha}\{g_i^{(1)},\dots,g_i^{(n)}\},\notag\\
 \kappa_i&=\max\{\widehat{q}_{\alpha,i}-m,0.05\}.
 \end{align}
-The calibration rule in Equation~\eqref{eq:kappa} defines fixed numerical design coefficients rather than a distribution-free conformal bound. Using \(\kappa_c=\kappa_1\), the modeled constraints impose
+The calibration rule in Equation~\eqref{eq:kappa} defines fixed numerical design coefficients rather than a distribution-free conformal bound. Using $\kappa_c=\kappa_1$, the modeled constraints impose
 \begin{align}\label{eq:common}
 p_c&\ge\frac{\tau_c}{\kappa_1},\\
 \label{eq:private}
@@ -204,25 +204,25 @@ P
 \end{equation}
 
 \begin{proposition}[Nonempty-set test]\label{prop:nonempty}
-Assume \(\kappa_i>0\), \(\xi_i\ge 0\), and nonnegative thresholds \(\tau_c,\tau_i\). Define \(\underline{p}_c=\tau_c/\kappa_1\) and \(\underline{p}_i=(\tau_i+\xi_i\underline{p}_c)/\kappa_i\) for \(i=1,2\). Then \(\Pset(\kappa)\ne\varnothing\) if and only if
+Assume $\kappa_i>0$, $\xi_i\ge 0$, and nonnegative thresholds $\tau_c,\tau_i$. Define $\underline{p}_c=\tau_c/\kappa_1$ and $\underline{p}_i=(\tau_i+\xi_i\underline{p}_c)/\kappa_i$ for $i=1,2$. Then $\Pset(\kappa)\ne\varnothing$ if and only if
 \begin{equation}\label{eq:feascheck}
 \underline{p}_c+\underline{p}_1+\underline{p}_2\le P.
 \end{equation}
 \end{proposition}
 \begin{proof}
-Every \(p\in\Pset(\kappa)\) satisfies \(p_c\ge\underline{p}_c\). Because \(\xi_i\ge 0\), Equation~\eqref{eq:private} implies \(p_i\ge (\tau_i+\xi_i\underline{p}_c)/\kappa_i=\underline{p}_i\). Summing the three components yields Equation~\eqref{eq:feascheck}. Conversely, if Equation~\eqref{eq:feascheck} holds, the vertex \((\underline{p}_c,\underline{p}_1,\underline{p}_2)^\top\) is nonnegative and satisfies Equations~\eqref{eq:power}, \eqref{eq:common}, and \eqref{eq:private}, proving nonemptiness.
+Every $p\in\Pset(\kappa)$ satisfies $p_c\ge\underline{p}_c$. Because $\xi_i\ge 0$, Equation~\eqref{eq:private} implies $p_i\ge (\tau_i+\xi_i\underline{p}_c)/\kappa_i=\underline{p}_i$. Summing the three components yields Equation~\eqref{eq:feascheck}. In the reverse direction, if Equation~\eqref{eq:feascheck} holds, the vertex $(\underline{p}_c,\underline{p}_1,\underline{p}_2)^\top$ is nonnegative and satisfies Equations~\eqref{eq:power}, \eqref{eq:common}, and \eqref{eq:private}, proving nonemptiness.
 \end{proof}
 
 \subsection{Rate-Threshold Gap and Conditional Transfer}
-For any \(p\in\Pset(\kappa)\) with \(0\le\tau_i\le 1\), whenever realized gain satisfies \(g_i\ge\kappa_i\), Equation~\eqref{eq:private} yields
+For any $p\in\Pset(\kappa)$ with $0\le\tau_i\le 1$, whenever realized gain satisfies $g_i\ge\kappa_i$, Equation~\eqref{eq:private} yields
 \begin{equation}\label{eq:ratebound}
 \gamma_i(p,g_i)\ge\frac{\kappa_i p_i}{1+\xi_i p_c}\ge\frac{\tau_i+\xi_i p_c}{1+\xi_i p_c}\ge\tau_i,
 \end{equation}
-since \((1-\tau_i)\xi_i p_c\ge 0\). Thus \(r_i(p,g_i)\ge\log_2(1+\tau_i)\). Achieving zero private rate outage at target \(r_i^\star\) further requires
+since $(1-\tau_i)\xi_i p_c\ge 0$. Thus $r_i(p,g_i)\ge\log_2(1+\tau_i)$. Achieving zero private rate outage at target $r_i^\star$ further requires
 \begin{equation}\label{eq:threshold_condition}
 \tau_i\ge 2^{r_i^\star}-1.
 \end{equation}
-In the executed configuration, \(\tau_i=0.16\) while \(2^{0.22}-1\approx 0.164734\), producing the strict gap
+In the executed configuration, $\tau_i=0.16$ while $2^{0.22}-1\approx 0.164734$, producing the strict gap
 \begin{equation}\label{eq:mismatch}
 \log_2(1+0.16)\approx 0.214125 < 0.22.
 \end{equation}
@@ -231,83 +231,83 @@ As shown in Figure~\ref{fig:theory}(a), passing the affine certificate alone doe
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=0.98\textwidth]{fig2.pdf}
-\caption{Theoretical rate-threshold gap and polytope feasibility sensitivity. Panel (a) plots private rate \(\log_2(1+\tau)\) versus SINR threshold \(\tau\), showing that the certificate threshold \(\tau_i=0.16\) guarantees at most \(0.214125\) bits/s/Hz, below the \(0.22\) evaluation target. Panel (b) evaluates the minimum vertex sum \(F(\kappa)\) and feasibility margin \(M(\kappa)=P-F(\kappa)\) under symmetric lower gains \(\kappa_1=\kappa_2\), illustrating the nonempty boundary \(M(\kappa)=0\) and the UMi operating margin \(M\approx 0.485\).}
+\caption{Theoretical rate-threshold gap and polytope feasibility sensitivity. Panel (a) plots private rate $\log_2(1+\tau)$ versus SINR threshold $\tau$, showing that the certificate threshold $\tau_i=0.16$ guarantees at most $0.214125$ bits/s/Hz, below the $0.22$ evaluation target. Panel (b) evaluates the minimum vertex sum $F(\kappa)$ and feasibility margin $M(\kappa)=P-F(\kappa)$ under symmetric lower gains $\kappa_1=\kappa_2$, illustrating the nonempty boundary $M(\kappa)=0$ and the UMi operating margin $M\approx 0.485$.}
 \label{fig:theory}
 \end{figure*}
 
 \begin{theorem}[Conditional transfer from the quantile event]\label{thm:outage}
-Fix slot \(t\) and let \(p_t\in\Pset(\kappa)\) be any \(\F_{t^-}\)-measurable action satisfying Equation~\eqref{eq:threshold_condition} with exact feasibility (\(\epsilon=0\)). Assume \(\tau_i\le 1\) for \(i=1,2\). If \(\Prob\{g_1(t)\ge\kappa_1,\ g_2(t)\ge\kappa_2\mid\F_{t^-}\}\ge 1-\delta_t\), then
+Fix slot $t$ and let $p_t\in\Pset(\kappa)$ be any $\F_{t^-}$-measurable action satisfying Equation~\eqref{eq:threshold_condition} with exact feasibility ($\epsilon=0$). Assume $\tau_i\le 1$ for $i=1,2$. If $\Prob\{g_1(t)\ge\kappa_1,\ g_2(t)\ge\kappa_2\mid\F_{t^-}\}\ge 1-\delta_t$, then
 \begin{equation}\label{eq:condoutage}
 \Prob\{O_1(t)=O_2(t)=0\mid\F_{t^-}\}\ge 1-\delta_t.
 \end{equation}
 \end{theorem}
 \begin{proof}
-On the joint lower-gain event \(\{g_1(t)\ge\kappa_1,\ g_2(t)\ge\kappa_2\}\), Equation~\eqref{eq:ratebound} establishes \(r_i(p_t,g_i(t))\ge\log_2(1+\tau_i)\). Applying Equation~\eqref{eq:threshold_condition} ensures \(\log_2(1+\tau_i)\ge r_i^\star\), so \(O_1(t)=O_2(t)=0\) on that event, yielding Equation~\eqref{eq:condoutage}.
+On the joint lower-gain event $\{g_1(t)\ge\kappa_1,\ g_2(t)\ge\kappa_2\}$, Equation~\eqref{eq:ratebound} establishes $r_i(p_t,g_i(t))\ge\log_2(1+\tau_i)$. Applying Equation~\eqref{eq:threshold_condition} ensures $\log_2(1+\tau_i)\ge r_i^\star$, so $O_1(t)=O_2(t)=0$ on that event, yielding Equation~\eqref{eq:condoutage}.
 \end{proof}
 
-Because Equation~\eqref{eq:mismatch} violates Equation~\eqref{eq:threshold_condition} and the empirical quantile does not establish a shift-invariant bound \(1-\delta_t\), Theorem~\ref{thm:outage} acts as a conditional boundary. The theorem specifies what conditions would be required for a probabilistic outage guarantee.
+Because Equation~\eqref{eq:mismatch} violates Equation~\eqref{eq:threshold_condition} and the empirical quantile does not establish a shift-invariant bound $1-\delta_t$, Theorem~\ref{thm:outage} acts as a conditional boundary. The theorem specifies what conditions would be required for a probabilistic outage guarantee.
 
 \subsection{Sensitivity and Nesting of the Feasible Set}
-Define the minimum vertex power requirement \(F(\kappa_1,\kappa_2)\) and feasibility margin \(M(\kappa)\) in Equations~\eqref{eq:minimumtotal}--\eqref{eq:feasmargin}:
+Define the minimum vertex power requirement $F(\kappa_1,\kappa_2)$ and feasibility margin $M(\kappa)$ in Equations~\eqref{eq:minimumtotal}--\eqref{eq:feasmargin}:
 \begin{align}\label{eq:minimumtotal}
 F(\kappa_1,\kappa_2)&=\frac{\tau_c}{\kappa_1}\left(1+\frac{\xi_1}{\kappa_1}+\frac{\xi_2}{\kappa_2}\right)+\frac{\tau_1}{\kappa_1}+\frac{\tau_2}{\kappa_2},\\
 \label{eq:feasmargin}
 M(\kappa)&=P-F(\kappa_1,\kappa_2).
 \end{align}
-Proposition~\ref{prop:nonempty} holds if and only if \(M(\kappa)\ge 0\), as plotted in Figure~\ref{fig:theory}(b). Partial derivatives with respect to positive \(\kappa_i\) are strictly negative:
+Proposition~\ref{prop:nonempty} holds if and only if $M(\kappa)\ge 0$, as plotted in Figure~\ref{fig:theory}(b). Partial derivatives with respect to positive $\kappa_i$ are strictly negative:
 \begin{align}\label{eq:derivative1}
 \frac{\partial F}{\partial\kappa_1}&=-\frac{\tau_c+\tau_1}{\kappa_1^2}-\frac{2\tau_c\xi_1}{\kappa_1^3}-\frac{\tau_c\xi_2}{\kappa_1^2\kappa_2},\\
 \label{eq:derivative2}
 \frac{\partial F}{\partial\kappa_2}&=-\frac{\tau_2}{\kappa_2^2}-\frac{\tau_c\xi_2}{\kappa_1\kappa_2^2}.
 \end{align}
-The partial derivatives in Equations~\eqref{eq:derivative1}--\eqref{eq:derivative2} exhibit inverse-square and inverse-cube sensitivity as lower-tail gains contract. Notably, \(\kappa_1\) enters both the common-stream requirement and the private-1 constraint, creating structural asymmetry across the two users. Reducing \(\kappa_1\) therefore raises total vertex demand \(F(\kappa_1,\kappa_2)\) more sharply than an equal reduction in \(\kappa_2\).
+The partial derivatives in Equations~\eqref{eq:derivative1}--\eqref{eq:derivative2} exhibit inverse-square and inverse-cube sensitivity as lower-tail gains contract. Notably, $\kappa_1$ enters both the common-stream requirement and the private-1 constraint, creating structural asymmetry across the two users. Reducing $\kappa_1$ therefore raises total vertex demand $F(\kappa_1,\kappa_2)$ more sharply than an equal reduction in $\kappa_2$.
 
 \begin{proposition}[Nested feasible sets]\label{prop:nesting}
-Let \(\kappa,\kappa'\in\R_{++}^2\) satisfy \(\kappa'_i\ge\kappa_i\) for \(i=1,2\) with fixed nonnegative \((P,\tau_c,\tau_i,\xi_i)\). Then the polytopes satisfy the inclusion in Equation~\eqref{eq:nesting}:
+Let $\kappa,\kappa'\in\R_{++}^2$ satisfy $\kappa'_i\ge\kappa_i$ for $i=1,2$ with fixed nonnegative $(P,\tau_c,\tau_i,\xi_i)$. Then the polytopes satisfy the inclusion in Equation~\eqref{eq:nesting}:
 \begin{equation}\label{eq:nesting}
 \Pset(\kappa)\subseteq\Pset(\kappa'),\qquad M(\kappa')\ge M(\kappa).
 \end{equation}
 \end{proposition}
 \begin{proof}
-For any \(p\in\Pset(\kappa)\), \(p_c\ge\tau_c/\kappa_1\ge\tau_c/\kappa'_1\) and \(p_i\ge(\tau_i+\xi_i p_c)/\kappa_i\ge(\tau_i+\xi_i p_c)/\kappa'_i\), while Equation~\eqref{eq:power} is independent of \(\kappa\). Thus \(p\in\Pset(\kappa')\). Nonpositivity of Equations~\eqref{eq:derivative1}--\eqref{eq:derivative2} establishes \(M(\kappa')\ge M(\kappa)\).
+For any $p\in\Pset(\kappa)$, $p_c\ge\tau_c/\kappa_1\ge\tau_c/\kappa'_1$ and $p_i\ge(\tau_i+\xi_i p_c)/\kappa_i\ge(\tau_i+\xi_i p_c)/\kappa'_i$, while Equation~\eqref{eq:power} is independent of $\kappa$. Thus $p\in\Pset(\kappa')$. Nonpositivity of Equations~\eqref{eq:derivative1}--\eqref{eq:derivative2} establishes $M(\kappa')\ge M(\kappa)$.
 \end{proof}
 
-Proposition~\ref{prop:nesting} separates geometric feasibility from statistical coverage. Increasing \(\kappa\) enlarges \(\Pset(\kappa)\) and raises \(M(\kappa)\), yet simultaneously makes the realized-gain premise \(g_i(t)\ge\kappa_i\) harder to satisfy under channel shift. For any candidate \(p\), the componentwise affine slacks in Equation~\eqref{eq:slacks},
+Proposition~\ref{prop:nesting} separates geometric feasibility from statistical coverage. Increasing $\kappa$ enlarges $\Pset(\kappa)$ and raises $M(\kappa)$, yet simultaneously makes the realized-gain premise $g_i(t)\ge\kappa_i$ harder to satisfy under channel shift. For any candidate $p$, the componentwise affine slacks in Equation~\eqref{eq:slacks},
 \begin{align}\label{eq:slacks}
 \sigma_c(p)&=p_c-\frac{\tau_c}{\kappa_1},\qquad
 \sigma_P(p)=P-\sum_{j\in\{c,1,2\}}p_j,\notag\\
 \sigma_i(p)&=p_i-\frac{\tau_i+\xi_i p_c}{\kappa_i},\quad i=1,2,
 \end{align}
-quantify normalized power margin to each constraint boundary. Under first-order actuator perturbations \(\eta_i\) on private power \(p_i\) with fixed \(p_c\), admissibility persists whenever \(\eta_i\le\sigma_i(p)\) and total-budget slack \(\sigma_P(p)\) absorbs any positive perturbation. This sensitivity explains why strictly interior actions behave differently from boundary-hugging vertices.
+quantify normalized power margin to each constraint boundary. Under first-order actuator perturbations $\eta_i$ on private power $p_i$ with fixed $p_c$, admissibility persists whenever $\eta_i\le\sigma_i(p)$ and total-budget slack $\sigma_P(p)$ absorbs any positive perturbation. This sensitivity explains why strictly interior actions behave differently from boundary-hugging vertices.
 
 \subsection{Verification Gate, Reduced Reference, and Drift Bound}
-Let \(w_i=\max\{Q_i,0.01\}\) denote the floored queue weight for user \(i\in\{1,2\}\). The deterministic queue-dependent warm start sets
+Let $w_i=\max\{Q_i,0.01\}$ denote the floored queue weight for user $i\in\{1,2\}$. The deterministic queue-dependent warm start sets
 \begin{align}\label{eq:warmcommon}
 \widetilde{p}_c&=\frac{\tau_c}{\kappa_1}+0.01,\\
 \label{eq:warmprivate}
 \widetilde{p}_i&=\frac{w_i}{w_1+w_2}\,[P-\widetilde{p}_c]_+,\qquad i=1,2.
 \end{align}
-Given any candidate \(p\), the runtime verifier computes
+Given any candidate $p$, the runtime verifier computes
 \begin{equation}\label{eq:residual}
 \varepsilon_{\max}(p)=\max_{j}\bigl\{\bigl(A(\kappa)p-b(\kappa)\bigr)_j\bigr\},
 \end{equation}
-and accepts \(p\) if and only if \(p_j\ge -10^{-9}\) for all \(j\) and \(\varepsilon_{\max}(p)\le 10^{-9}\). Rejected candidates invoke the reduced-grid reference optimizing
+and accepts $p$ if and only if $p_j\ge -10^{-9}$ for all $j$ and $\varepsilon_{\max}(p)\le 10^{-9}$. Rejected candidates invoke the reduced-grid reference optimizing
 \begin{equation}\label{eq:referenceobjective}
 J_z(p;Q)=V p_c-(Q_1+z)p_1-(Q_2+z)p_2,\quad V=0.04,
 \end{equation}
-over \(G=21\) target offsets \(z\in\{0,0.05,\dots,1.0\}\). Algorithm~\ref{alg:gate} specifies the complete runtime gating flow.
+over $G=21$ target offsets $z\in\{0,0.05,\dots,1.0\}$. Algorithm~\ref{alg:gate} specifies the complete runtime gating flow.
 
 \begin{algorithm}[ht!]
 \caption{Constraint-Gated Two-User Power Allocation}\label{alg:gate}
 \begin{algorithmic}[1]
-\Require Queues \(Q\), calibrated lower gains \(\kappa\), parameters \((P,\tau_c,\tau_i,\xi_i)\), tolerance \(\epsilon=10^{-9}\)
-\State Construct \(A(\kappa),b(\kappa)\) via \eqref{eq:matrix} and test \eqref{eq:feascheck}
-\If{\(\Pset(\kappa)=\varnothing\)}
+\Require Queues $Q$, calibrated lower gains $\kappa$, parameters $(P,\tau_c,\tau_i,\xi_i)$, tolerance $\epsilon=10^{-9}$
+\State Construct $A(\kappa),b(\kappa)$ via \eqref{eq:matrix} and test \eqref{eq:feascheck}
+\If{$\Pset(\kappa)=\varnothing$}
   \State \Return zero vector with infeasibility flag
 \EndIf
-\State Obtain candidate \(\widetilde{p}\) (warm start \eqref{eq:warmcommon}--\eqref{eq:warmprivate} or PPO policy)
-\If{\(\min_j \widetilde{p}_j\ge -\epsilon\) and \(\varepsilon_{\max}(\widetilde{p})\le \epsilon\)}
-  \State \Return \(\widetilde{p}\), accepted flag, 1 verifier call
+\State Obtain candidate $\widetilde{p}$ (warm start \eqref{eq:warmcommon}--\eqref{eq:warmprivate} or PPO policy)
+\If{$\min_j \widetilde{p}_j\ge -\epsilon$ and $\varepsilon_{\max}(\widetilde{p})\le \epsilon$}
+  \State \Return $\widetilde{p}$, accepted flag, 1 verifier call
 \Else
   \State Solve reduced reference \eqref{eq:referenceobjective} over 21-point grid
   \State Verify returned action via \eqref{eq:residual}
@@ -317,47 +317,47 @@ over \(G=21\) target offsets \(z\in\{0,0.05,\dots,1.0\}\). Algorithm~\ref{alg:ga
 \end{algorithm}
 
 \begin{proposition}[Executed-action feasibility]\label{prop:verification}
-Assume \(\Pset(\kappa)\ne\varnothing\), a sound membership test, and a fallback solver returning a member of \(\Pset(\kappa)\). Then the action returned by Algorithm~\ref{alg:gate} belongs to \(\Pset(\kappa)\) up to tolerance \(\epsilon\), independent of candidate quality.
+Assume $\Pset(\kappa)\ne\varnothing$, a sound membership test, and a fallback solver returning a member of $\Pset(\kappa)$. Then the action returned by Algorithm~\ref{alg:gate} belongs to $\Pset(\kappa)$ up to tolerance $\epsilon$, independent of candidate quality.
 \end{proposition}
 \begin{proof}
-Accepted candidates directly satisfy the membership inequalities within \(\epsilon\). Rejected candidates invoke the fallback branch, which returns a verified member of \(\Pset(\kappa)\). Both branches exhaust execution when \(\Pset(\kappa)\ne\varnothing\).
+Accepted candidates directly satisfy the membership inequalities within $\epsilon$. Rejected candidates invoke the fallback branch, which returns a verified member of $\Pset(\kappa)$. Both branches exhaust execution when $\Pset(\kappa)\ne\varnothing$.
 \end{proof}
 
 \begin{lemma}[Target-grid allocation invariance]\label{lem:grid}
-Assume \(V>0\), \(\xi_i\ge 0\), and \(\Pset(\kappa)\ne\varnothing\). Under Equation~\eqref{eq:referenceobjective} for any \(z>0\), the reduced optimizer assigns \(p_c=\underline{p}_c\) and allocates all residual budget \(P-F(\kappa)\) to the private index maximizing \(Q_i\) (breaking ties to index 1). Hence all positive grid values \(z\) produce the identical allocation.
+Assume $V>0$, $\xi_i\ge 0$, and $\Pset(\kappa)\ne\varnothing$. Under Equation~\eqref{eq:referenceobjective} for any $z>0$, the reduced optimizer assigns $p_c=\underline{p}_c$ and allocates all residual budget $P-F(\kappa)$ to the private index maximizing $Q_i$ (breaking ties to index 1). Hence all positive grid values $z$ produce the identical allocation.
 \end{lemma}
 \begin{proof}
-Because \(V>0\) and increasing \(p_c\) raises both private lower bounds \(\underline{p}_i\), any minimizer fixes \(p_c=\underline{p}_c\). For \(z>0\), both private coefficients \(-(Q_i+z)\) are strictly negative, so all remaining power is assigned to \(\arg\min_i\{-(Q_i+z)\}=\arg\max_i Q_i\), invariant to the uniform shift \(z\).
+Because $V>0$ and increasing $p_c$ raises both private lower bounds $\underline{p}_i$, any minimizer fixes $p_c=\underline{p}_c$. For $z>0$, both private coefficients $-(Q_i+z)$ are strictly negative, so all remaining power is assigned to $\arg\min_i\{-(Q_i+z)\}=\arg\max_i Q_i$, invariant to the uniform shift $z$.
 \end{proof}
 
-Lemma~\ref{lem:grid} establishes that the 21 counted grid calls represent repeated evaluations of an algebraically constant problem rather than 21 distinct geometric programs. Finally, for quadratic Lyapunov function \(L(Q)=\frac{1}{2}\sum_{i=1}^2 Q_i^2\) and bounded conditional second moments \(\frac{1}{2}\sum_i\E[A_i(t)^2+r_i(t)^2\mid Q_t]\le B\), squaring Equation~\eqref{eq:queue} yields the one-step conditional drift bound
+Lemma~\ref{lem:grid} establishes that the 21 counted grid calls represent repeated evaluations of an algebraically constant problem rather than 21 distinct geometric programs. Finally, for quadratic Lyapunov function $L(Q)=\frac{1}{2}\sum_{i=1}^2 Q_i^2$ and bounded conditional second moments $\frac{1}{2}\sum_i\E[A_i(t)^2+r_i(t)^2\mid Q_t]\le B$, squaring Equation~\eqref{eq:queue} yields the one-step conditional drift bound
 \begin{align}\label{eq:drift}
 \Delta(Q_t)&=\E[L(Q_{t+1})-L(Q_t)\mid Q_t]\notag\\
 &\le B+\sum_{i=1}^2 Q_i(t)\E[A_i(t)-r_i(t)\mid Q_t].
 \end{align}
 
 \begin{theorem}[Conditional drift stability]\label{thm:dpp}
-Assume bounded second moments, a feasible stationary comparator satisfying \(\E[r_i^{\mathrm{cmp}}(t)-A_i(t)\mid Q_t]\ge\varepsilon>0\), and an executed policy minimizing the drift-plus-penalty upper bound within uniform additive constant \(C\) under penalty weight \(V\). Then
+Assume bounded second moments, a feasible stationary comparator satisfying $\E[r_i^{\mathrm{cmp}}(t)-A_i(t)\mid Q_t]\ge\varepsilon>0$, and an executed policy minimizing the drift-plus-penalty upper bound within uniform additive constant $C$ under penalty weight $V$. Then
 \begin{equation}\label{eq:backlogbound}
 \limsup_{T\to\infty}\frac{1}{T}\sum_{t=0}^{T-1}\sum_{i=1}^2\E[Q_i(t)]\le\frac{B+C+V\Gamma}{\varepsilon},
 \end{equation}
-where \(\Gamma\) bounds the penalty discrepancy relative to the comparator.
+where $\Gamma$ bounds the penalty discrepancy relative to the comparator.
 \end{theorem}
 \begin{proof}
-Inserting the stationary comparator policy and the \(C\)-additive minimization relation into Equation~\eqref{eq:drift} yields \(\Delta(Q_t)+V\E[g_{\mathrm{pen}}(p_t)-g_{\mathrm{pen}}(p_t^{\mathrm{cmp}})\mid Q_t]\le B+C+V\Gamma-\varepsilon\sum_{i=1}^2 Q_i(t)\), where \(g_{\mathrm{pen}}\) denotes the nonnegative penalty bounded in discrepancy by \(\Gamma\). Summing over \(t=0,\dots,T-1\), telescoping expectations, dropping the nonnegative terminal term \(\E[L(Q_T)]\), dividing by \(\varepsilon T\), and taking \(\limsup_{T\to\infty}\) gives Equation~\eqref{eq:backlogbound}.
+Inserting the stationary comparator policy and the $C$-additive minimization relation into Equation~\eqref{eq:drift} yields $\Delta(Q_t)+V\E[g_{\mathrm{pen}}(p_t)-g_{\mathrm{pen}}(p_t^{\mathrm{cmp}})\mid Q_t]\le B+C+V\Gamma-\varepsilon\sum_{i=1}^2 Q_i(t)$, where $g_{\mathrm{pen}}$ denotes the nonnegative penalty bounded in discrepancy by $\Gamma$. Summing over $t=0,\dots,T-1$, telescoping expectations, dropping the nonnegative terminal term $\E[L(Q_T)]$, dividing by $\varepsilon T$, and taking $\limsup_{T\to\infty}$ gives Equation~\eqref{eq:backlogbound}.
 \end{proof}
 
-Theorem~\ref{thm:dpp} states the classical conditional stability structure \cite{yin26,neely10}. Because the deterministic warm start is not proven to satisfy a uniform drift-minimization bound \(C\), queue observations are analyzed empirically rather than treated as general stability proofs.
+Theorem~\ref{thm:dpp} states the classical conditional stability structure \cite{yin26,neely10}. Because the deterministic warm start is not proven to satisfy a uniform drift-minimization bound $C$, queue observations are analyzed empirically rather than treated as general stability proofs.
 
 \section{Experimental Results}\label{sec:results}
 
 \subsection{Synthetic Channel Stage (80 Episodes, 57,600 Records)}
-Across the 80 synthetic episodes, calibrated lower gains were fixed at \(\kappa=(0.992945,0.903488)\), satisfying Proposition~\ref{prop:nonempty}. As shown in Figure~\ref{fig:outage}(a) and detailed in Table~\ref{tab:synthetic}, the verified warm start records zero user--slot outages across all four regimes. Specifically, 0/80 episodes experience any outage (Wilson 95\% episode-incidence interval \([0,0.0458]\)), with zero certificate violations. The lower-tail reduced-grid reference also maintains zero certificate violations and zero outages in nominal and traffic-burst regimes. Under channel shift and combined shift, however, the reference incurs outages of 0.02427 and 0.02708 (overall mean 0.01284; 40/80 episodes affected). The point-quantile reference suffers nonzero outage in every regime (overall 0.19841; 80/80 episodes), rising from 0.09792 nominally to 0.30042 under combined shift.
+Across the 80 synthetic episodes, calibrated lower gains were fixed at $\kappa=(0.992945,0.903488)$, satisfying Proposition~\ref{prop:nonempty}. As shown in Figure~\ref{fig:outage}(a) and detailed in Table~\ref{tab:synthetic}, the verified warm start records zero user--slot outages across all four regimes. Specifically, 0/80 episodes experience any outage (Wilson 95\% episode-incidence interval $[0,0.0458]$), with zero certificate violations. The lower-tail reduced-grid reference also maintains zero certificate violations and zero outages in nominal and traffic-burst regimes. Under channel shift and combined shift, however, the reference incurs outages of 0.02427 and 0.02708 (overall mean 0.01284 across 40/80 episodes). The point-quantile reference suffers nonzero outage in every regime (overall 0.19841 across 80/80 episodes), rising from 0.09792 nominally to 0.30042 under combined shift.
 
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=0.94\textwidth]{fig3.pdf}
-\caption{User--slot outage fractions across nominal, channel-shift, traffic-burst, and combined regimes. Panel (a) shows means across 80 synthetic episodes (20 per regime). Panel (b) shows means across 16 Sionna TR 38.901 UMi-derived episodes (4 per regime), illustrating that raw PPO attains zero apparent outage solely inside an invalid-certificate regime violating the power cap on every slot.}
+\caption{User--slot outage fractions across nominal, channel-shift, traffic-burst, and combined regimes. Panel (a) shows means across 80 synthetic episodes (20 per regime). Panel (b) shows means across 16 Sionna TR 38.901 UMi-derived episodes (4 per regime). Raw PPO attains zero apparent outage only inside an invalid-certificate regime that violates the power cap on every slot.}
 \label{fig:outage}
 \end{figure*}
 
@@ -385,10 +385,10 @@ Mean normalized power & 1.00000 & 1.00000 & 1.00000 \\
 \end{tabular}
 \end{table}
 
-All three synthetic controllers maintain mean normalized total power equal to 1.00000, ruling out energy-saving interpretations. Furthermore, an independent linear-program cross-check in the verification record reports maximum objective discrepancy 0.0 and maximum action discrepancy \(2.78\times 10^{-17}\) for the reduced reference. Mean queues remain negligible across all methods (\(\le 5.74\times 10^{-4}\)) under the light offered load.
+All three synthetic controllers maintain mean normalized total power equal to 1.00000, ruling out energy-saving interpretations. Furthermore, an independent linear-program cross-check in the verification record reports maximum objective discrepancy 0.0 and maximum action discrepancy $2.78\times 10^{-17}$ for the reduced reference. Mean queues remain negligible across all methods ($\le 5.74\times 10^{-4}$) under the light offered load.
 
 \subsection{Sionna-UMi Stage (16 Episodes, 7,680 Records) and PPO Ablation}
-Using training seeds 211--214, the Sionna UMi adapter yields fixed lower-tail gains \(\kappa=(0.906597,0.906598)\). The UMi-stage comparisons in Figure~\ref{fig:outage}(b) and Table~\ref{tab:umi_metrics} summarize all four controllers across the 16 fresh evaluation seeds. The verified warm start maintains zero outages and zero certificate violations across all 16 episodes (0/16 episodes affected; Wilson 95\% CI \([0,0.194]\)). The reduced-grid reference records zero outages under nominal and burst regimes, but reaches 0.12604 under channel shift and 0.19688 under combined shift. Overall mean outage equals 0.08073 across 8/16 affected episodes (Wilson 95\% CI \([0.280,0.720]\)).
+Using training seeds 211--214, the Sionna UMi adapter yields fixed lower-tail gains $\kappa=(0.906597,0.906598)$. The UMi-stage comparisons in Figure~\ref{fig:outage}(b) and Table~\ref{tab:umi_metrics} summarize all four controllers across the 16 fresh evaluation seeds. The verified warm start maintains zero outages and zero certificate violations across all 16 episodes (0/16 affected, Wilson 95\% CI $[0,0.194]$). The reduced-grid reference records zero outages under nominal and burst regimes, but reaches 0.12604 under channel shift and 0.19688 under combined shift. Overall mean outage equals 0.08073 across 8/16 affected episodes (Wilson 95\% CI $[0.280,0.720]$).
 
 \begin{table}[ht!]
 \caption{Sionna UMi Stage (16 Episodes, 7,680 Method--Slot Records): Regime Outage, Admissibility, Fallback, and Counted Calls}
@@ -413,82 +413,82 @@ Counted calls / slot & 1.0 & 21.0 & 1.0 & 22.0 \\
 \end{tabular}
 \end{table}
 
-As illustrated in Figure~\ref{fig:paired}(a), the raw PPO negative control achieves zero rate outage solely by breaching admissibility on 100\% of evaluation slots. Slot-level records confirm total allocated power \(2.00000 > P=1.0\) and maximum affine residual \(\varepsilon_{\max}=1.00000\) at every slot. Enabling Algorithm~\ref{alg:gate} on the identical PPO proposals eliminates all certificate violations by rejecting 100\% of PPO outputs and executing the reduced-grid fallback on every slot. That replacement reproduces the exact 0.08073 outage and 0.000309 queue outcomes of the reduced reference. Thus verification restores admissibility entirely through replacement rather than learned policy quality.
+As illustrated in Figure~\ref{fig:paired}(a), the raw PPO negative control achieves zero rate outage solely by breaching admissibility on 100\% of evaluation slots. Slot-level records confirm total allocated power $2.00000 > P=1.0$ and maximum affine residual $\varepsilon_{\max}=1.00000$ at every slot. Enabling Algorithm~\ref{alg:gate} on the identical PPO proposals eliminates all certificate violations by rejecting 100\% of PPO outputs and executing the reduced-grid fallback on every slot. That replacement reproduces the exact 0.08073 outage and 0.000309 queue outcomes of the reduced reference. Thus verification restores admissibility entirely through replacement rather than learned policy quality.
 
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=0.94\textwidth]{fig4.pdf}
-\caption{Certificate admissibility versus rate outage and paired episode comparisons on the 16 UMi-derived evaluation seeds. Panel (a) contrasts certificate violation fraction against mean user--slot outage, highlighting raw PPO inside the invalid-certificate zone. Panel (b) plots all 16 matched episode pairs between the feasible reduced-grid reference and the verified warm start, showing positive outage gaps in 8 shifted episodes with paired mean difference 0.08073 (50,000-resample bootstrap 95\% CI \([0.03490, 0.13047]\)).}
+\caption{Certificate admissibility versus rate outage and paired episode comparisons on the 16 UMi-derived evaluation seeds. Panel (a) contrasts certificate violation fraction against mean user--slot outage, highlighting raw PPO inside the invalid-certificate zone. Panel (b) plots all 16 matched episode pairs between the feasible reduced-grid reference and the verified warm start. Positive outage gaps appear in 8 shifted episodes, with paired mean difference 0.08073 (50,000-resample bootstrap 95\% CI $[0.03490, 0.13047]$).}
 \label{fig:paired}
 \end{figure*}
 
-Paired episode-level analysis in Figure~\ref{fig:paired}(b) retains the channel episode as the independent statistical unit. Across all 16 matched pairs, \(D_e = \widehat{o}_{\mathrm{ref},e}-\widehat{o}_{\mathrm{ver},e}\ge 0\), with \(D_e>0\) in 8 episodes and mean paired difference \(\bar{D}=0.080729\). A 50,000-resample episode-paired nonparametric bootstrap yields a percentile 95\% confidence interval of \([0.03490,0.13047]\).
+Paired episode-level analysis in Figure~\ref{fig:paired}(b) retains the channel episode as the independent statistical unit. Across all 16 matched pairs, $D_e = \widehat{o}_{\mathrm{ref},e}-\widehat{o}_{\mathrm{ver},e}\ge 0$, with $D_e>0$ in 8 episodes and mean paired difference $\bar{D}=0.080729$. A 50,000-resample episode-paired nonparametric bootstrap yields a percentile 95\% confidence interval of $[0.03490,0.13047]$.
 
-Finally, Figure~\ref{fig:resources} separates code-path instrumentation from queue behavior. In Figure~\ref{fig:resources}(a), verified warm start logs 1 verifier check per slot, the reduced reference logs 21 grid evaluations, and gated PPO logs 22 calls (1 check plus 21 fallback calls). Per Lemma~\ref{lem:grid}, the 21-fold gap vanishes once redundant positive-\(z\) grid points are simplified algebraically. In Figure~\ref{fig:resources}(b), mean fluid queues stay below \(3.09\times 10^{-4}\) (99th-percentile within-episode queue \(0.00363\)) across all controllers, confirming light offered load relative to the 0.22 service target.
+Finally, Figure~\ref{fig:resources} separates code-path instrumentation from queue behavior. In Figure~\ref{fig:resources}(a), verified warm start logs 1 verifier check per slot, the reduced reference logs 21 grid evaluations, and gated PPO logs 22 calls (1 check plus 21 fallback calls). Per Lemma~\ref{lem:grid}, the 21-fold gap vanishes once redundant positive-$z$ grid points are simplified algebraically. In Figure~\ref{fig:resources}(b), mean fluid queues stay below $3.09\times 10^{-4}$ (99th-percentile within-episode queue $0.00363$) across all controllers, confirming light offered load relative to the 0.22 service target.
 
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=0.94\textwidth]{fig5.pdf}
-\caption{Instrumented solver call counts and light-load fluid-queue behavior in the UMi evaluation. Panel (a) displays per-slot invocation counts (1 for verified warm start, 21 for reduced-grid reference, 1 invalid inference for raw PPO, and 22 for gated PPO); these are instrumented path counts rather than wall-clock timings. Panel (b) maps mean aggregate queue against mean outage fraction, confirming light arrival load relative to the 0.22 rate threshold.}
+\caption{Instrumented solver call counts and light-load fluid-queue behavior in the UMi evaluation. Panel (a) displays per-slot invocation counts (1 for verified warm start, 21 for reduced-grid reference, 1 invalid inference for raw PPO, and 22 for gated PPO). These numbers record instrumented path counts rather than wall-clock timings. Panel (b) maps mean aggregate queue against mean outage fraction, confirming light arrival load relative to the 0.22 rate threshold.}
 \label{fig:resources}
 \end{figure*}
 
 \subsection{Matched Five-Seed Safe-PPO Ablation on GPU}
-Evaluating whether a runtime polytope gate offers operational value beyond standard total-power constraints requires comparing against explicitly power-constrained reinforcement learning baselines. A matched five-seed GPU evaluation uses seeds \(0\text{--}4\) with \(24{,}000\) training timesteps per policy in \(1{,}200\)-step rollouts on an NVIDIA RTX~A2000 GPU, requiring \(35.2\text{--}36.7\text{ s}\) per seed. Three PPO variants are trained across both benchmarks. The first is unconstrained \texttt{PPO Raw} (box-clipped in \([0,1]^3\)), and the second is \texttt{Simplex Safe-PPO} (applying exact Euclidean projection onto \(\{p\ge 0,\;\sum_j p_j \le P\}\)). The third is \texttt{Lagrangian Safe-PPO}, which combines simplex projection with a dual penalty on polytope residuals \(\varepsilon_{\max}(p)_+\), reaching mean terminal multiplier \(\lambda=0.7355\pm 0.0061\) on UMi and \(0.6638\pm 0.0061\) on Synthetic. Each baseline is evaluated across paired channel realizations both without gating and under Algorithm~\ref{alg:gate}. Fixed lower-tail gains are set to \(\kappa_{\mathrm{UMi}}=(0.909982,0.902118)\) across the 16 UMi episodes and \(\kappa_{\mathrm{syn}}=(1.026536,0.935655)\) across the 80 matched synthetic traces.
+Evaluating whether a runtime polytope gate offers operational value beyond standard total-power constraints requires comparing against explicitly power-constrained reinforcement learning baselines. A matched five-seed GPU evaluation uses seeds $0\text{--}4$ with $24{,}000$ training timesteps per policy in $1{,}200$-step rollouts on an NVIDIA RTX~A2000 GPU, requiring $35.2\text{--}36.7\text{ s}$ per seed. Three PPO variants are trained across both benchmarks. The first is unconstrained \texttt{PPO Raw}, box-clipped in $[0,1]^3$, and the second is \texttt{Simplex Safe-PPO}, applying exact Euclidean projection onto $\{p\ge 0,\,\sum_j p_j \le P\}$. The third is \texttt{Lagrangian Safe-PPO}, which combines simplex projection with a dual penalty on polytope residuals $\varepsilon_{\max}(p)_+$, reaching mean terminal multiplier $\lambda=0.7355\pm 0.0061$ on UMi and $0.6638\pm 0.0061$ on Synthetic. Each baseline is evaluated across paired channel realizations both without gating and under Algorithm~\ref{alg:gate}. Fixed lower-tail gains are set to $\kappa_{\mathrm{UMi}}=(0.909982,0.902118)$ across the 16 UMi episodes and $\kappa_{\mathrm{syn}}=(1.026536,0.935655)$ across the 80 matched synthetic traces.
 
-As shown in Figure~\ref{fig:safeppo} and detailed in Table~\ref{tab:safeppo}, enforcing \(\sum_j p_j \le 1\) changes the trade-off sharply relative to unconstrained \texttt{PPO Raw}. Unconstrained PPO achieves zero outage and 1.8930 UMi or 2.0164 synthetic sum-rate only by drawing \(2.3747\) or \(2.3613\) normalized power and violating the power cap on 100\% of slots. Once simplex projection enforces unit total power, both \texttt{Simplex Safe-PPO} and \texttt{Lagrangian Safe-PPO} eliminate every power violation and maintain 0.0000 outage and 0.0000 fluid queue across both benchmarks. Moreover, both power-constrained PPO policies reach higher mean private sum-rate (1.1410 bits/s/Hz on UMi; 1.2261--1.2262 on Synthetic). Those rates exceed both the verified warm start (0.9928 and 1.0864) and the exact reduced-grid reference (0.9653 and 1.0643). The mechanism appears directly in Figure~\ref{fig:safeppo}(a). The throughput-driven private-stream reward pushes common power \(p_c \to 0\) to remove common-to-private coupling \(\xi_i p_c\) and assign the entire unit budget to private streams. In contrast, \(\Pset(\kappa)\) enforces \(p_c \ge \tau_c/\kappa_1\) (\(0.1319\) on UMi; \(0.1169\) on Synthetic). Even with the learned Lagrangian multiplier, throughput and outage penalties outweigh the affine residual term. Both \texttt{Simplex Safe-PPO} and \texttt{Lagrangian Safe-PPO} therefore record 1.0000 (100\%) quantile-polytope certificate violation across every evaluation slot.
+As shown in Figure~\ref{fig:safeppo} and detailed in Table~\ref{tab:safeppo}, enforcing $\sum_j p_j \le 1$ changes the trade-off sharply relative to unconstrained \texttt{PPO Raw}. Unconstrained PPO achieves zero outage and 1.8930 UMi or 2.0164 synthetic sum-rate only by drawing $2.3747$ or $2.3613$ normalized power and violating the power cap on 100\% of slots. Once simplex projection enforces unit total power, both \texttt{Simplex Safe-PPO} and \texttt{Lagrangian Safe-PPO} eliminate every power violation and maintain 0.0000 outage and 0.0000 fluid queue across both benchmarks. In addition, both power-constrained PPO policies reach higher mean private sum-rate at 1.1410 bits/s/Hz on UMi and 1.2261--1.2262 on Synthetic. Those rates exceed both the verified warm start at 0.9928 and 1.0864 and the exact reduced-grid reference at 0.9653 and 1.0643. The mechanism appears directly in Figure~\ref{fig:safeppo}(a). The throughput-driven private-stream reward pushes common power $p_c \to 0$ to remove common-to-private coupling $\xi_i p_c$ and assign the entire unit budget to private streams. In contrast, $\Pset(\kappa)$ enforces $p_c \ge \tau_c/\kappa_1$ ($0.1319$ on UMi and $0.1169$ on Synthetic). Even with the learned Lagrangian multiplier, throughput and outage penalties outweigh the affine residual term. Both \texttt{Simplex Safe-PPO} and \texttt{Lagrangian Safe-PPO} therefore record 1.0000 (100\%) quantile-polytope certificate violation across every evaluation slot.
 
-Applying Algorithm~\ref{alg:gate} isolates the verifier's exact function under those conditions. Wrapping \texttt{PPO Raw}, \texttt{Simplex Safe-PPO}, or \texttt{Lagrangian Safe-PPO} inside the runtime gate drops certificate violations from 1.0000 to 0.0000. The gate rejects 100\% of learned proposals and triggers the reduced-grid solver, yielding 0.06927 UMi and 0.07427 synthetic outage at 22.0 counted calls/slot. Conversely, the verified warm start satisfies \(\Pset(\kappa)\) natively with 0.0000 certificate violation and 0.0000 UMi outage. On the synthetic benchmark, outage equals 0.000026 from 1 fallback slot among 19,200 slots (\(5.21\times 10^{-5}\) fallback rate), with 1.0000--1.0011 calls/slot. Accordingly, runtime gating enforces joint common-and-private quantile-polytope authorization that power-simplex projection alone leaves unsatisfied. The verifier does not seek to surpass simplex-projected Safe-PPO on power-only private sum-rate or power-only outage. Consistent with Proposition~\ref{prop:nesting}, the outage difference between Table~\ref{tab:umi_metrics} (\texttt{Exact DPP}: 0.08073 UMi; 0.01284 synthetic) and Table~\ref{tab:safeppo} (0.06927 UMi; 0.07427 synthetic) reflects the calibration shift. The separate paired-trace calibration \(\kappa_{\mathrm{UMi}}\) and higher synthetic calibration \(\kappa_{\mathrm{syn}}=(1.026536,0.935655)\) shrink \(\Pset(\kappa_{\mathrm{syn}})\) and tighten the asymmetric Lemma~\ref{lem:grid} vertex.
+Applying Algorithm~\ref{alg:gate} isolates the verifier's exact function under those conditions. Wrapping \texttt{PPO Raw}, \texttt{Simplex Safe-PPO}, or \texttt{Lagrangian Safe-PPO} inside the runtime gate drops certificate violations from 1.0000 to 0.0000. The gate rejects 100\% of learned proposals and triggers the reduced-grid solver, yielding 0.06927 UMi and 0.07427 synthetic outage at 22.0 counted calls/slot. By contrast, the verified warm start satisfies $\Pset(\kappa)$ natively with 0.0000 certificate violation and 0.0000 UMi outage. On the synthetic benchmark, outage equals 0.000026 from 1 fallback slot among 19,200 slots ($5.21\times 10^{-5}$ fallback rate), with 1.0000--1.0011 calls/slot. Thus, runtime gating enforces joint common-and-private quantile-polytope authorization that power-simplex projection alone leaves unsatisfied. The verifier does not seek to surpass simplex-projected Safe-PPO on power-only private sum-rate or power-only outage. Consistent with Proposition~\ref{prop:nesting}, the outage difference between Table~\ref{tab:umi_metrics} for \texttt{Exact DPP} at 0.08073 UMi and 0.01284 synthetic and Table~\ref{tab:safeppo} at 0.06927 UMi and 0.07427 synthetic reflects the calibration shift. The separate paired-trace calibration $\kappa_{\mathrm{UMi}}$ and higher synthetic calibration $\kappa_{\mathrm{syn}}=(1.026536,0.935655)$ shrink $\Pset(\kappa_{\mathrm{syn}})$ and tighten the asymmetric Lemma~\ref{lem:grid} vertex.
 
-Replacing Lemma~\ref{lem:grid} vertex fallback with exact Euclidean polytope projection \(\Pi_{\Pset(\kappa)}(p)=\arg\min_{q\in\Pset(\kappa)}\|q-p\|_2^2\) directly resolves that fallback outage penalty. This projection is tested on the exact paired 16 UMi and 80 synthetic episodes by projecting the Safe-PPO simplex limit \((0,0.5,0.5)\) onto \(\Pset(\kappa)\) with a \(10^{-6}\) interior margin toward the warm start. That step yields \((0.13187,0.43406,0.43406)\) on UMi and \((0.11690,0.44155,0.44155)\) on synthetic, reducing outage from 0.06927 and 0.07427 to 0.00000 on both benchmarks. Mean sum-rate rises to 1.0034 and 1.0977 with 0.0000 fallback rate and 0.000000--0.000002 mean queue, whereas projecting the uniform point \((1/3,1/3,1/3)\) gives 0.00000 outage at lower sum-rates of 0.7862 and 0.8492. Without that \(10^{-6}\) interior nudge, 32-bit floating-point truncation on the exact active face of \(\Pset(\kappa_{\mathrm{syn}})\) trips the \(\epsilon=10^{-9}\) tolerance gate. That truncation triggers 1.0000 Lemma~\ref{lem:grid} fallback (0.07427 outage), showing a key numerical boundary for embedded polytope projections.
+Replacing Lemma~\ref{lem:grid} vertex fallback with exact Euclidean polytope projection $\Pi_{\Pset(\kappa)}(p)=\arg\min_{q\in\Pset(\kappa)}\|q-p\|_2^2$ directly resolves that fallback outage penalty. This step projects the Safe-PPO simplex limit $(0,0.5,0.5)$ onto $\Pset(\kappa)$ with a $10^{-6}$ interior margin toward the warm start. Evaluation covers the exact paired 16 UMi and 80 synthetic episodes. That step yields $(0.13187,0.43406,0.43406)$ on UMi and $(0.11690,0.44155,0.44155)$ on synthetic, reducing outage from 0.06927 and 0.07427 to 0.00000 on both benchmarks. Mean sum-rate rises to 1.0034 and 1.0977 with 0.0000 fallback rate and 0.000000--0.000002 mean queue, whereas projecting the uniform point $(1/3,1/3,1/3)$ gives 0.00000 outage at lower sum-rates of 0.7862 and 0.8492. Without that $10^{-6}$ interior nudge, 32-bit floating-point truncation on the exact active face of $\Pset(\kappa_{\mathrm{syn}})$ trips the $\epsilon=10^{-9}$ tolerance gate. That truncation triggers 1.0000 Lemma~\ref{lem:grid} fallback (0.07427 outage), showing a key numerical boundary for embedded polytope projections.
 
 \begin{figure*}[ht!]
 \centering
 \includegraphics[width=0.96\textwidth]{fig6.pdf}
-\caption{Polytope cross-section and matched five-seed Safe-PPO GPU ablation. Panel (a) plots the two-dimensional UMi cross-section of \(\Pset(\kappa)\) at \(\kappa=(0.909982,0.902118)\) with \(p_2\) at lower bound, contrasting the strictly interior warm-start point (\(g_{\mathrm{crit}}=0.391\)) and minimum private vertex (\(g_{\mathrm{crit}}=0.873\)) against the \(p_c \to 0\) boundary exploited by unconstrained-polytope Safe-PPO. Panel (b) compares mean private sum-rate across 16 Sionna UMi episodes and 80 matched synthetic episodes (5 training seeds per PPO variant), illustrating why power-simplex projection increases private sum-rate while incurring 100\% \(\Pset(\kappa)\) violation until gated.}
+\caption{Polytope cross-section and matched five-seed Safe-PPO GPU ablation. Panel (a) plots the two-dimensional UMi cross-section of $\Pset(\kappa)$ at $\kappa=(0.909982,0.902118)$ with $p_2$ at the lower bound. The cross-section contrasts the interior warm start at $g_{\mathrm{crit}}=0.391$ and minimum private vertex at $g_{\mathrm{crit}}=0.873$ against the $p_c \to 0$ boundary exploited by Safe-PPO. Panel (b) compares mean private sum-rate across 16 UMi and 80 synthetic episodes (5 seeds per PPO variant), showing why simplex projection raises private sum-rate while incurring 100\% $\Pset(\kappa)$ violation until gated.}
 \label{fig:safeppo}
 \end{figure*}
 
 \begin{table*}[ht!]
-\caption{Matched Five-Seed GPU Safe-PPO Ablation on Sionna UMi (16 Episodes) and Synthetic (80 Episodes) Benchmarks}
+\caption{Matched Five-Seed GPU Safe-PPO Ablation Across 16 Sionna UMi and 80 Synthetic Benchmark Episodes}
 \label{tab:safeppo}
 \centering\footnotesize
 \setlength{\tabcolsep}{4.0pt}
 \begin{tabular}{llcccccc}
 \toprule
-Benchmark & Method (5 Seeds for PPO) & Outage Rate & Sum-Rate & Mean Queue & Power Viol. & \(\Pset(\kappa)\) Viol. & Fallback Rate \\
+Benchmark & Method (5 Seeds for PPO) & Outage Rate & Sum-Rate & Mean Queue & Power Viol. & $\Pset(\kappa)$ Viol. & Fallback Rate \\
 \midrule
-UMi (16 ep) & \texttt{PPO Raw} (\(P=2.3747\)) & 0.00000 & \(1.8930\pm 0.0232\) & 0.000000 & 1.0000 & 1.0000 & 0.0000 \\
-UMi (16 ep) & \texttt{Simplex Safe-PPO} & 0.00000 & \(1.1410\pm 0.0007\) & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
-UMi (16 ep) & \texttt{Lagrangian Safe-PPO} & 0.00000 & \(1.1410\pm 0.0007\) & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
-UMi (16 ep) & \texttt{Gated PPO} (Raw/Simplex/Lag.) & 0.06927 & \(0.9653\pm 0.0000\) & 0.000302 & 0.0000 & 0.0000 & 1.0000 \\
-UMi (16 ep) & \texttt{Euclidean Proj.} \((0,0.5,0.5)\) & 0.00000 & 1.0034 & 0.000000 & 0.0000 & 0.0000 & 0.0000 \\
+UMi (16 ep) & \texttt{PPO Raw} ($P=2.3747$) & 0.00000 & $1.8930\pm 0.0232$ & 0.000000 & 1.0000 & 1.0000 & 0.0000 \\
+UMi (16 ep) & \texttt{Simplex Safe-PPO} & 0.00000 & $1.1410\pm 0.0007$ & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
+UMi (16 ep) & \texttt{Lagrangian Safe-PPO} & 0.00000 & $1.1410\pm 0.0007$ & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
+UMi (16 ep) & \texttt{Gated PPO} (Raw/Simplex/Lag.) & 0.06927 & $0.9653\pm 0.0000$ & 0.000302 & 0.0000 & 0.0000 & 1.0000 \\
+UMi (16 ep) & \texttt{Euclidean Proj.} $(0,0.5,0.5)$ & 0.00000 & 1.0034 & 0.000000 & 0.0000 & 0.0000 & 0.0000 \\
 UMi (16 ep) & \texttt{Verified Warm Start} & 0.00000 & 0.9928 & 0.000000 & 0.0000 & 0.0000 & 0.0000 \\
 \midrule
-Syn (80 ep) & \texttt{PPO Raw} (\(P=2.3613\)) & 0.00000 & \(2.0164\pm 0.0265\) & 0.000000 & 1.0000 & 1.0000 & 0.0000 \\
-Syn (80 ep) & \texttt{Simplex Safe-PPO} & 0.00000 & \(1.2262\pm 0.0027\) & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
-Syn (80 ep) & \texttt{Lagrangian Safe-PPO} & 0.00000 & \(1.2261\pm 0.0028\) & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
-Syn (80 ep) & \texttt{Gated PPO} (Raw/Simplex/Lag.) & 0.07427 & \(1.0643\pm 0.0000\) & 0.000213 & 0.0000 & 0.0000 & 1.0000 \\
-Syn (80 ep) & \texttt{Euclidean Proj.} \((0,0.5,0.5)\) & 0.00000 & 1.0977 & 0.000002 & 0.0000 & 0.0000 & 0.0000 \\
+Syn (80 ep) & \texttt{PPO Raw} ($P=2.3613$) & 0.00000 & $2.0164\pm 0.0265$ & 0.000000 & 1.0000 & 1.0000 & 0.0000 \\
+Syn (80 ep) & \texttt{Simplex Safe-PPO} & 0.00000 & $1.2262\pm 0.0027$ & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
+Syn (80 ep) & \texttt{Lagrangian Safe-PPO} & 0.00000 & $1.2261\pm 0.0028$ & 0.000000 & 0.0000 & 1.0000 & 0.0000 \\
+Syn (80 ep) & \texttt{Gated PPO} (Raw/Simplex/Lag.) & 0.07427 & $1.0643\pm 0.0000$ & 0.000213 & 0.0000 & 0.0000 & 1.0000 \\
+Syn (80 ep) & \texttt{Euclidean Proj.} $(0,0.5,0.5)$ & 0.00000 & 1.0977 & 0.000002 & 0.0000 & 0.0000 & 0.0000 \\
 Syn (80 ep) & \texttt{Verified Warm Start} & 0.00003 & 1.0864 & 0.000005 & 0.0000 & 0.0000 & 0.0001 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\section{Mechanistic Analysis and Validity Boundaries}\label{sec:boundaries}
+\section{Structural Analysis and Validity Boundaries}\label{sec:boundaries}
 
 \subsection{Critical-Gain Mechanism and Light-Load Queue Interpretation}
-Algebraic inspection explains why the verified warm start avoids outages observed under the feasible reduced reference. Let \(\tau_r=2^{0.22}-1\approx 0.164734\). From Equation~\eqref{eq:rate}, avoiding outage requires
+Algebraic inspection explains why the verified warm start avoids outages observed under the feasible reduced reference. Let $\tau_r=2^{0.22}-1\approx 0.164734$. From Equation~\eqref{eq:rate}, avoiding outage requires
 \begin{equation}\label{eq:gaincritical}
 r_i(p,g_i)\ge 0.22 \quad\Longleftrightarrow\quad g_i\ge\frac{\tau_r(1+\xi_i p_c)}{p_i}=:g_{i,\mathrm{crit}}(p).
 \end{equation}
-At the UMi lower gains \(\kappa\approx(0.906597,0.906598)\), Equation~\eqref{eq:common} enforces \(\underline{p}_c\approx 0.132363\). In the frequent near-empty-queue state, Equations~\eqref{eq:warmcommon}--\eqref{eq:warmprivate} evaluate to
+At the UMi lower gains $\kappa\approx(0.906597,0.906598)$, Equation~\eqref{eq:common} enforces $\underline{p}_c\approx 0.132363$. In the frequent near-empty-queue state, Equations~\eqref{eq:warmcommon}--\eqref{eq:warmprivate} evaluate to
 \begin{equation}\label{eq:warmnumeric}
 \widetilde{p}\approx (0.14236,\;0.42882,\;0.42882),
 \end{equation}
-providing private-power slack \(\sigma_i(\widetilde{p})\approx 0.23663\) above the minimum private requirement \(0.19219\) (per Equation~\eqref{eq:slacks}) and lowering the critical realized gain to \(g_{i,\mathrm{crit}}(\widetilde{p})\approx 0.38963\) for both users. Conversely, by Lemma~\ref{lem:grid}, the reduced reference fixes \(p_c=0.132363\) and assigns all residual budget (\(0.48547\)) to one user. The second user remains at the minimum private vertex \(p_i\approx 0.19108\), raising that user's critical gain to \(g_{i,\mathrm{crit}}\approx 0.87351\). Under the 0.86 half-horizon shift, realizations drop below \(0.87351\) frequently while remaining well above \(0.38963\).
+providing private-power slack $\sigma_i(\widetilde{p})\approx 0.23663$ above the minimum private requirement $0.19219$ (per Equation~\eqref{eq:slacks}) and lowering the critical realized gain to $g_{i,\mathrm{crit}}(\widetilde{p})\approx 0.38963$ for both users. In contrast, by Lemma~\ref{lem:grid}, the reduced reference fixes $p_c=0.132363$ and assigns all residual budget ($0.48547$) to one user. The second user remains at the minimum private vertex $p_i\approx 0.19108$, raising that user's critical gain to $g_{i,\mathrm{crit}}\approx 0.87351$. Under the 0.86 half-horizon shift, realizations drop below $0.87351$ frequently while remaining well above $0.38963$.
 
-The light-load Poisson arrival statistics further separate rate outages from backlog accumulation. With \(A_i(t)=0.12 Z_i(t)\), one arrival contributes \(0.12 < 0.22\) work units. Two or more arrivals (\(\ge 0.24\) units) occur with probability \(1-e^{-0.18}(1+0.18)\approx 0.01438\) nominally and \(0.02515\) during bursts. Combining Equations~\eqref{eq:threshold_condition}, \eqref{eq:condoutage}, and \eqref{eq:gaincritical} yields the exact logical boundary
+The light-load Poisson arrival statistics further separate rate outages from backlog accumulation. With $A_i(t)=0.12 Z_i(t)$, one arrival contributes $0.12 < 0.22$ work units. Two or more arrivals ($\ge 0.24$ units) occur with probability $1-e^{-0.18}(1+0.18)\approx 0.01438$ nominally and $0.02515$ during bursts. Combining Equations~\eqref{eq:threshold_condition}, \eqref{eq:condoutage}, and \eqref{eq:gaincritical} yields the exact logical boundary
 \begin{equation}\label{eq:implication}
 \left.\begin{array}{l}
 p\in\Pset(\kappa),\quad g_i\ge\kappa_i,\\
@@ -499,7 +499,7 @@ p\in\Pset(\kappa),\quad g_i\ge\kappa_i,\\
 Zero sample outages under Equation~\eqref{eq:warmnumeric} arise from excess private-power slack rather than satisfaction of the third premise in Equation~\eqref{eq:implication}.
 
 \subsection{Scope, Assumptions, and Validity Boundaries}
-Five methodological boundaries govern interpretation of these results and are summarized in Table~\ref{tab:boundaries}. First, Equations~\eqref{eq:sinr}--\eqref{eq:rate} omit common-stream decoding rates, imperfect successive interference cancellation, multi-antenna precoding, and packet-level deadlines, so zero-outage measurements apply strictly to the scalar surrogate. Second, Sionna TR 38.901 Release 19.2 tensors undergo per-user median normalization and synthetic AR(1) modulation. Absolute path loss is removed, and four episodes per UMi regime limit rare-event precision. Third, the fixed calibration rule \(\widehat{q}_{0.10}-0.08\) does not establish an analytical FNM posterior or anytime distribution-free coverage probability under arbitrary shift. Fourth, PPO observes instantaneous \(g_i(t)\) whereas the warm start does not. In addition, light arrival loads (0.0216--0.0292 versus 0.22) prevent testing heavy-traffic stability frontiers or asymmetric queue penalties. Fifth, the 1 versus 21 invocation gap reflects code-path instrumentation of a redundant grid (Lemma~\ref{lem:grid}) in a fixed two-user model rather than measured CPU latency or \(K\)-user scaling.
+Five methodological boundaries govern interpretation of these results and are summarized in Table~\ref{tab:boundaries}. First, Equations~\eqref{eq:sinr}--\eqref{eq:rate} omit common-stream decoding rates, imperfect successive interference cancellation, multi-antenna precoding, and packet-level deadlines, so zero-outage measurements apply strictly to the scalar surrogate. Second, Sionna TR 38.901 Release 19.2 tensors undergo per-user median normalization and synthetic AR(1) modulation. Absolute path loss is removed, and four episodes per UMi regime limit rare-event precision. Third, the fixed calibration rule $\widehat{q}_{0.10}-0.08$ does not establish an analytical FNM posterior or anytime distribution-free coverage probability under arbitrary shift. Fourth, PPO observes instantaneous $g_i(t)$ whereas the warm start does not. In addition, light arrival loads (0.0216--0.0292 versus 0.22) prevent testing heavy-traffic stability frontiers or asymmetric queue penalties. Fifth, the 1 versus 21 invocation gap reflects code-path instrumentation of a redundant grid (Lemma~\ref{lem:grid}) in a fixed two-user model rather than measured CPU latency or $K$-user scaling.
 
 \begin{table*}[ht!]
 \caption{Consolidated Validity Boundaries: Established Mathematical/Empirical Scope Versus Excluded Extrapolations}
@@ -510,19 +510,19 @@ Five methodological boundaries govern interpretation of these results and are su
 \toprule
 Object / Metric & Established Within Evaluated Model & Excluded Extrapolation \\
 \midrule
-Polytope check \(p\in\Pset(\kappa)\) & Exact affine admissibility within \(\epsilon=10^{-9}\) whenever \(M(\kappa)\ge 0\) & Physical-layer RSMA link reliability or actuator-noise immunity \\
-Lower-tail gain \(\kappa_i\) & Fixed pre-evaluation point design parameter (0.9929/0.9035 Syn; 0.9066 UMi) & Distribution-free conformal coverage or fitted FNM outage law \\
-Zero outage (0/80, 0/16) & Observed under symmetric warm-start slack (\(g_{\mathrm{crit}}=0.390\) vs. \(0.874\)) & Universal dominance under severe queue asymmetry or \(\tau_i \ge \tau_r\) \\
-PPO ablation & Verifier blocks \(P{=}2.37\) and \(p_c \to 0\) Safe-PPO \(\Pset(\kappa)\) breaches (1.0000 \(\to\) 0.0000) & Dominance over simplex Safe-PPO on power-only private sum-rate \\
-Mean queue (0 vs. \(3.09\times 10^{-4}\)) & Light-load fluid clearing (0.0216--0.0292 arrivals vs. 0.22 rate target) & Heavy-traffic Lyapunov stability frontier or URLLC packet delay tails \\
-Call counts (1 vs. 21 vs. 22) & Instrumented code-path counts before algebraic Lemma~\ref{lem:grid} reduction & End-to-end wall-clock runtime speedup or \(K>2\) scaling complexity \\
+Polytope check $p\in\Pset(\kappa)$ & Exact affine admissibility within $\epsilon=10^{-9}$ whenever $M(\kappa)\ge 0$ & Physical-layer RSMA link reliability or actuator-noise immunity \\
+Lower-tail gain $\kappa_i$ & Fixed pre-evaluation point design parameter (0.9929/0.9035 Syn, 0.9066 UMi) & Distribution-free conformal coverage or fitted FNM outage law \\
+Zero outage (0/80, 0/16) & Observed under symmetric warm-start slack ($g_{\mathrm{crit}}=0.390$ vs. $0.874$) & Universal dominance under severe queue asymmetry or $\tau_i \ge \tau_r$ \\
+PPO ablation & Verifier blocks $P{=}2.37$ and $p_c \to 0$ Safe-PPO $\Pset(\kappa)$ breaches (1.0000 $\to$ 0.0000) & Dominance over simplex Safe-PPO on power-only private sum-rate \\
+Mean queue (0 vs. $3.09\times 10^{-4}$) & Light-load fluid clearing (0.0216--0.0292 arrivals vs. 0.22 rate target) & Heavy-traffic Lyapunov stability frontier or URLLC packet delay tails \\
+Call counts (1 vs. 21 vs. 22) & Instrumented code-path counts before algebraic Lemma~\ref{lem:grid} reduction & End-to-end wall-clock runtime speedup or $K>2$ scaling complexity \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
 \section{Conclusion}\label{sec:conclusion}
 
-A compact quantile-derived affine polytope paired with a deterministic residual verifier enforces execution-time action admissibility for a two-user rate-splitting power-allocation surrogate across synthetic and Sionna UMi-derived channel shifts. Across 80 synthetic episodes and 16 UMi-derived episodes, the verified deterministic warm start maintains zero certificate violations and zero user--slot outages. Both controllers consume the same unit normalized total power, yet feasible reduced-grid baselines incur 0.01284 and 0.08073 outage fractions, respectively. A matched five-seed GPU ablation further separates power-budget feasibility from joint RSMA polytope admissibility. Once Euclidean simplex projection caps total power, simplex and Lagrangian Safe-PPO reach zero power violation, zero outage, and higher private sum-rate (1.1410 UMi; 1.2261--1.2262 synthetic) than verified warm-start control. Those policies obtain that gain by shrinking common-stream power toward zero, which breaches the joint quantile polytope on every slot. Runtime gating eliminates all certificate violations through fallback replacement, whereas the warm-start policy maintains native admissibility at near-zero outage. Together with exact algebraic critical-gain and rate-threshold bounds, these findings isolate what an inspectable constraint gate guarantees---and what remains outside surrogate evaluation---under controlled distribution shift.
+A compact quantile-derived affine polytope paired with a deterministic residual verifier enforces execution-time action admissibility for a two-user rate-splitting power-allocation surrogate across synthetic and Sionna UMi-derived channel shifts. Across 80 synthetic episodes and 16 UMi-derived episodes, the verified deterministic warm start maintains zero certificate violations and zero user--slot outages. Both controllers consume the same unit normalized total power, yet feasible reduced-grid baselines incur 0.01284 and 0.08073 outage fractions, respectively. A matched five-seed GPU ablation further separates power-budget feasibility from joint RSMA polytope admissibility. Once Euclidean simplex projection caps total power, simplex and Lagrangian Safe-PPO reach zero power violation, zero outage, and higher private sum-rate (1.1410 UMi and 1.2261--1.2262 synthetic) than verified warm-start control. Those policies obtain that gain by shrinking common-stream power toward zero, which breaches the joint quantile polytope on every slot. Runtime gating eliminates all certificate violations through fallback replacement, whereas the warm-start policy maintains native admissibility at near-zero outage. Together with exact algebraic critical-gain and rate-threshold bounds, these findings isolate what an inspectable constraint gate guarantees---and what remains outside surrogate evaluation---under controlled distribution shift.
 
 \section*{Data and Code Availability}
 Supporting data and code for this study are publicly available at \url{https://github.com/Thien-y1502/quantile-polytope-rsma-artifact}.

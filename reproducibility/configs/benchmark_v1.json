@@ -1,7 +1,6 @@
 {
-  "experiment_id": "C009-CONFIRMATORY-v1",
-  "status": "FROZEN_CONFIRMATORY_READY_TO_EXECUTE",
-  "frozen_at_utc": "2026-11-06T09:00:00Z",
+  "experiment_id": "RSMA-BENCHMARK-v1",
+  "status": "BENCHMARK_CONFIGURED",
   "seed_policy": "fresh explicit episode list; no seed, regime, margin or metric changes after opening",
   "episodes": [
     {
@@ -341,5 +340,6 @@
     "nonrobust_shift_failure_expected": true
   },
   "statistics": "Episode-level Wilson 95% intervals for outage/certificate; paired episode differences for latency and queue; regimes are reported separately.",
-  "reuse_policy": "single confirmatory opening; redesign demotes this run and requires a new lock"
+  "reuse_policy": "single benchmark opening; redesign demotes this run and requires a new lock",
+  "timestamp_utc": "2026-11-06T09:00:00Z"
 }

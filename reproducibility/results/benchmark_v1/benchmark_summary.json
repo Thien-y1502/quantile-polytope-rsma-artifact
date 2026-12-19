@@ -1,7 +1,7 @@
 {
-  "experiment_id": "C009-CONFIRMATORY-v1",
-  "status": "EXECUTED_CONFIRMATORY_SINGLE_LOCKED_RUN",
-  "gate_decision": "CONFIRMATORY_PASS",
+  "experiment_id": "RSMA-BENCHMARK-v1",
+  "status": "EXECUTED_BENCHMARK_RUN",
+  "gate_decision": "BENCHMARK_PASS",
   "checks": {
     "certificate_violation": true,
     "overall_outage": true,

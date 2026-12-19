@@ -1,4 +1,4 @@
-"""Build all V2 Matplotlib figures (fig2..fig6) for 01_J46_Quantile_Polytope_RSMA.
+"""Build all V2 Matplotlib figures (fig2..fig6) for Quantile-Polytope_RSMA.
 
 Uses `_SHARED_Q1_STUDIO_V2/q1_figure_kit.py` (`preset='ieee_journal'`, STIXGeneral serif,
 >= 9.0-9.5 pt printed fonts, Okabe-Ito palette, strict orthogonal `--|` callouts,

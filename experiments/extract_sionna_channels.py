@@ -17,7 +17,7 @@ from c009_rsma import calibrate_lower_gain  # noqa: E402
 
 
 def main() -> None:
-    cfg = json.loads((ROOT / "reproducibility" / "configs" / "upgrade_confirmatory_v2.json").read_text(encoding="utf-8"))
+    cfg = json.loads((ROOT / "reproducibility" / "configs" / "upgrade_benchmark_v2.json").read_text(encoding="utf-8"))
     horizon = int(cfg["horizon"])
     train_seeds = [int(s) for s in cfg["train_channel_seeds"]]
     eval_eps = cfg["evaluation_episodes"]

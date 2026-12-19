@@ -1,7 +1,7 @@
 {
-  "experiment_id": "C009-UPGRADE-CONFIRMATORY-v2",
-  "status": "EXECUTED_UPGRADE_CONFIRMATORY_SINGLE_LOCKED_RUN",
-  "gate_decision": "CONFIRMATORY_PASS",
+  "experiment_id": "RSMA-UPGRADE-BENCHMARK-v2",
+  "status": "EXECUTED_UPGRADE_BENCHMARK_RUN",
+  "gate_decision": "BENCHMARK_PASS",
   "checks": {
     "sionna_backend": true,
     "ppo_training": true,
